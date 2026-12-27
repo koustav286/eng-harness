@@ -50,3 +50,31 @@ jobs:
           eng-harness spice design resistor_divider --param r1=1k --param r2=1k --param vin=10
           eng-harness spice design inverting_amp --param rin=2k2 --param rf=22k --param vin=0.25
           eng-harness spice design sallen_key --param r1=1k --param r2=1k --param c1=10n --param c2=4n7
+
+  benchmark:
+    # The sector corpus is only worth having if the numbers reproduce on a clean machine,
+    # and the offline half must stay free: no credential, no provider, no network call.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q tests/test_sectors.py tests/test_bench.py
+      - name: Record the offline sector benchmark
+        run: python scripts/bench_sectors.py --json sector-bench.json | tee sector-bench.md
+      - name: The offline benchmark must not need a provider
+        run: grep -q "Nothing was called" sector-bench.md
+      - name: The committed baseline must still be a real measurement
+        # Compile time is machine-specific, so this checks shape and the token columns
+        # rather than asserting a wall-clock number that cannot reproduce on CI hardware.
+        run: |
+          grep -q "^| Sector | Workflows | Cases | Mean tokens | Max tokens |" sector-bench.md
+          grep -q "^| Sector | Workflows | Cases | Mean tokens | Max tokens |" docs/sector-baseline.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sector-bench
+          path: |
+            sector-bench.md
+            sector-bench.json

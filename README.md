@@ -242,7 +242,8 @@ python scripts/bench_sectors.py --live --max-usd 2           # spend, with a gua
 An unpriced model reports tokens and refuses to invent a rate: add the dollars per million tokens to
 [`benchmarks/prices.yaml`](benchmarks/prices.yaml) or pass `--price-in`/`--price-out`. `--live`
 prints its projection and will not start when the price is unknown or over `--max-usd` without
-`--yes`. See [the benchmark guide](docs/benchmarks.md) for what the columns do and do not show.
+`--yes`. See [the benchmark guide](docs/benchmarks.md) for what the columns do and do not show, and
+[the recorded baseline](docs/sector-baseline.md) for the current numbers.
 
 ## How to contribute a new field
 

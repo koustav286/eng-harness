@@ -94,3 +94,6 @@ accurate.
 `--json PATH` writes the raw samples: prompt, sector, workflow, routed tokens, compile time, and
 for a live run the latency, token counts, cost and finish reason per call. Publish that file
 alongside any summary so a reader can recompute the table instead of trusting it.
+
+[sector-baseline.md](sector-baseline.md) is the committed snapshot of the offline half, and the CI
+`benchmark` job regenerates it on every push so the numbers cannot quietly rot.

@@ -14,7 +14,10 @@ import pytest
 import yaml
 from conftest import REPO
 
+from eng_harness.core.budget import TokenBudgeter
+from eng_harness.core.compiler import PromptCompiler
 from eng_harness.core.router import Router
+from eng_harness.core.tokens import TokenCounter
 from eng_harness.registry import Registry
 
 SECTORS = yaml.safe_load((REPO / "benchmarks/sectors.yaml").read_text(encoding="utf-8"))
@@ -86,3 +89,25 @@ def test_corpus_prompts_are_unique() -> None:
 
 def test_corpus_version_is_declared() -> None:
     assert SECTORS["version"] == 1
+
+
+#: A sector answer may buy at most this much context. The corpus measures 550-653
+#: tokens today, so this is a regression guard, not a tight fit: it catches a skill that
+#: grows past a cap or a schema that gets attached to too many workflows.
+ROUTED_PROMPT_CEILING = 800
+
+
+def test_routed_prompt_stays_under_the_ceiling() -> None:
+    """Breadth is only cheap while the routed prompt stays small."""
+    counter = TokenCounter()
+    if not counter.exact:
+        pytest.skip("the ceiling is a token count, so it needs the tiktoken encoding")
+    registry = Registry([REPO / "domains"])
+    router = Router(registry)
+    compiler = PromptCompiler(registry, counter, TokenBudgeter("fail"), max_tokens=10**6)
+    for case in CASES:
+        prompt = str(case["prompt"])
+        compiled = compiler.compile(router.route(prompt))
+        assert compiled.tokens <= ROUTED_PROMPT_CEILING, (
+            f"{prompt!r} routes to {compiled.tokens} tokens, over {ROUTED_PROMPT_CEILING}"
+        )
