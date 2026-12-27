@@ -227,6 +227,23 @@ Reproduce with `python scripts/benchmark.py`. What these numbers do and do not s
 - Other providers tokenize differently, so budgets are a yardstick. The usage line after each run is
   the provider's own count.
 
+## Sector workflow benchmark
+
+`scripts/bench_sectors.py` measures the 75 labelled cases in `benchmarks/sectors.yaml` per sector.
+Offline is free: routed tokens and prompt-assembly time. `--live` adds real latency, throughput and
+cost, with the disk cache off so nothing is a cache hit.
+
+```bash
+python scripts/bench_sectors.py                              # free: context cost per sector
+python scripts/bench_sectors.py --price-in 3 --price-out 15  # price the corpus, spend nothing
+python scripts/bench_sectors.py --live --max-usd 2           # spend, with a guard
+```
+
+An unpriced model reports tokens and refuses to invent a rate: add the dollars per million tokens to
+[`benchmarks/prices.yaml`](benchmarks/prices.yaml) or pass `--price-in`/`--price-out`. `--live`
+prints its projection and will not start when the price is unknown or over `--max-usd` without
+`--yes`. See [the benchmark guide](docs/benchmarks.md) for what the columns do and do not show.
+
 ## How to contribute a new field
 
 No Python changes are needed.

@@ -1,0 +1,15 @@
+# Published prices in US dollars per million tokens, used only by
+# scripts/bench_sectors.py to turn a provider's own token counts into a cost.
+#
+# Leave a model out rather than guessing. An unpriced model is reported as unpriced,
+# never as free and never with an invented rate: this file exists so the benchmark can
+# quote a dollar figure that a reader can check against the provider's pricing page.
+#
+# Supply a rate at run time instead:
+#   python scripts/bench_sectors.py --live --price-in 3 --price-out 15
+#
+# Format, with example values only -- replace them with the rate you actually pay:
+#
+# models:
+#   some-model-id: {input: 3.0, output: 15.0}
+models: {}
