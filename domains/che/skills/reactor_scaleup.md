@@ -1,0 +1,4 @@
+1. Record the reaction and its heat, the heat-removal path, the mixing duty, and the operating window. Name the regime: kinetic, mixing-limited, or mass-transfer-limited.
+2. Scale on the quantity that governs the outcome, not on power per volume alone. Track tip speed, blend time, and heat-transfer area per volume separately, and say which breaks first. Confirm blend time is short against the reaction time.
+3. Check thermal safety: compute the adiabatic temperature rise and the maximum temperature of a synthesis reaction from calorimetry, and establish whether multiple steady states or a runaway exist. One steady state found by a solver is not proof of uniqueness.
+4. Verify by calorimetric closure against the same heat of reaction and by a measured residence-time distribution. Retain the calorimetry, the mixing criteria, the multiplicity analysis, and the demonstrated operating window.

@@ -310,3 +310,275 @@ cases:
     sector: agent_tooling
     prompt: "Specify MCP tool boundaries and elicitation for a device interlock"
     skills: [mcp_workflow_review]
+  - domain: che
+    sector: methods
+    prompt: "Compare heat exchanger fouling models for crude preheat trains"
+    skills: [literature_synthesis]
+  - domain: che
+    sector: methods
+    prompt: "Review the literature and compare the correlations for catalyst deactivation"
+    skills: [literature_synthesis]
+  - domain: che
+    sector: methods
+    prompt: "Derive and check the rate law for a Langmuir-Hinshelwood catalyst"
+    skills: [derivation_check]
+  - domain: che
+    sector: methods
+    prompt: "Verify this energy balance derivation for the reactor"
+    skills: [derivation_check]
+  - domain: che
+    sector: methods
+    prompt: "Check the stoichiometry and mass balance for this reaction scheme"
+    skills: [derivation_check]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Get the vapour pressure from the NIST WebBook and check Clausius-Clapeyron"
+    skills: [property_prediction]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Estimate the acentric factor with Joback and check it against REFPROP"
+    skills: [property_prediction]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Solve the Rachford-Rice flash and run a tangent plane distance test"
+    skills: [phase_equilibria]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Check the azeotrope and dew point for this binary with PC-SAFT"
+    skills: [phase_equilibria]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Run the Herington test on these VLE data before fitting parameters"
+    skills: [phase_equilibria]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Apply the Weisz-Prater criterion to this catalyst pellet before calling the rate intrinsic"
+    skills: [catalysis_kinetics]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Is this turnover frequency real? Run a Madon-Boudart test on the catalyst"
+    skills: [catalysis_kinetics]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Is this loss sintering or coke? Check time on stream and site titration"
+    skills: [catalyst_deactivation]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Compare the Tammann temperature with the observed coke laydown"
+    skills: [catalyst_deactivation]
+  - domain: che
+    sector: transport_cfd
+    prompt: "Run a grid convergence index study on this OpenFOAM case"
+    skills: [cfd_verification]
+  - domain: che
+    sector: transport_cfd
+    prompt: "Verify this CFD result with a manufactured solution and a tracer RTD"
+    skills: [cfd_verification]
+  - domain: che
+    sector: transport_cfd
+    prompt: "Run the lid-driven cavity benchmark case in OpenFOAM"
+    skills: [cfd_verification]
+  - domain: che
+    sector: process_design
+    prompt: "Simulate a non-isothermal CSTR and size the cooling jacket"
+    skills: [process_model]
+  - domain: che
+    sector: process_design
+    prompt: "Solve the mass balance for this process model and optimise the reactor size"
+    skills: [process_model]
+  - domain: che
+    sector: process_design
+    prompt: "Check the runaway reaction risk and MTSR for this reactor scale-up"
+    skills: [reactor_scaleup]
+  - domain: che
+    sector: process_design
+    prompt: "Estimate the adiabatic temperature rise and blend time for scale-up"
+    skills: [reactor_scaleup]
+  - domain: che
+    sector: process_design
+    prompt: "The flowsheet recycle convergence is poor in Aspen; check the degrees of freedom"
+    skills: [flowsheet_convergence]
+  - domain: che
+    sector: process_design
+    prompt: "Compare DWSIM and IDAES results for this equation-oriented model"
+    skills: [flowsheet_convergence]
+  - domain: che
+    sector: process_design
+    prompt: "Run a pinch analysis and find the minimum utility target"
+    skills: [heat_integration]
+  - domain: che
+    sector: process_design
+    prompt: "Build the composite curve and grand composite for this heat integration study"
+    skills: [heat_integration]
+  - domain: che
+    sector: process_design
+    prompt: "What does the problem table give as minimum utility for this heat transfer network?"
+    skills: [heat_integration]
+  - domain: che
+    sector: process_design
+    prompt: "Estimate the capital cost with a Lang factor and state the AACE class"
+    skills: [cost_estimation]
+  - domain: che
+    sector: process_design
+    prompt: "Rescale this installed cost with the CEPCI and check the six-tenths rule"
+    skills: [cost_estimation]
+  - domain: che
+    sector: process_design
+    prompt: "What contingency belongs in this AACE class 3 estimate?"
+    skills: [cost_estimation]
+  - domain: che
+    sector: separations
+    prompt: "Check the tie line and raffinate composition for this mixer-settler"
+    skills: [extraction_staging]
+  - domain: che
+    sector: separations
+    prompt: "Is this liquid-liquid extraction stage count right? Check the binodal"
+    skills: [extraction_staging]
+  - domain: che
+    sector: separations
+    prompt: "Review the breakthrough curve and working capacity for this pressure swing adsorption cycle"
+    skills: [adsorption_cycles]
+  - domain: che
+    sector: separations
+    prompt: "Use IAST to get the mixture loading and check cyclic steady state"
+    skills: [adsorption_cycles]
+  - domain: che
+    sector: separations
+    prompt: "Is this ion exchange working capacity right for the feed?"
+    skills: [adsorption_cycles]
+  - domain: che
+    sector: separations
+    prompt: "Check the metastable zone and supersaturation for this crystallization"
+    skills: [crystallization]
+  - domain: che
+    sector: separations
+    prompt: "Plot the crystal size distribution and confirm the MSMPR slope"
+    skills: [crystallization]
+  - domain: che
+    sector: separations
+    prompt: "Is this seeding policy enough to control the population balance?"
+    skills: [crystallization]
+  - domain: che
+    sector: separations
+    prompt: "Check the salt rejection and water recovery for this reverse osmosis array"
+    skills: [membrane_separation]
+  - domain: che
+    sector: separations
+    prompt: "Is the permeate flux right? Check concentration polarization"
+    skills: [membrane_separation]
+  - domain: che
+    sector: process_control
+    prompt: "Tune this loop and check the FOPDT fit and dead time"
+    skills: [loop_tuning]
+  - domain: che
+    sector: process_control
+    prompt: "Diagnose valve stiction before the step test and re-tune the loop"
+    skills: [loop_tuning]
+  - domain: che
+    sector: process_control
+    prompt: "Is this plantwide control structure right? Check the dead time"
+    skills: [loop_tuning]
+  - domain: che
+    sector: process_safety
+    prompt: "Run a HAZOP and check which safeguards are independent protection layers"
+    skills: [hazop_lopa]
+  - domain: che
+    sector: process_safety
+    prompt: "Verify the LOPA arithmetic and the probability of failure on demand"
+    skills: [hazop_lopa]
+  - domain: che
+    sector: process_safety
+    prompt: "Verify the SIL verification for this safety instrumented function"
+    skills: [hazop_lopa]
+  - domain: che
+    sector: process_safety
+    prompt: "Size the relief valve for two-phase relief and check the flare header back pressure"
+    skills: [relief_sizing]
+  - domain: che
+    sector: process_safety
+    prompt: "Is this PSV sizing right for a rupture disc case?"
+    skills: [relief_sizing]
+  - domain: che
+    sector: process_safety
+    prompt: "Check the allowable overpressure and back pressure for this relief valve"
+    skills: [relief_sizing]
+  - domain: che
+    sector: materials_corrosion
+    prompt: "Check the corrosion rate and pitting risk in sour service"
+    skills: [corrosion_materials]
+  - domain: che
+    sector: materials_corrosion
+    prompt: "Read the Pourbaix diagram to confirm the passive film and cathodic protection potential"
+    skills: [corrosion_materials]
+  - domain: che
+    sector: materials_corrosion
+    prompt: "Does NACE MR0175 cover this chloride SCC case?"
+    skills: [corrosion_materials]
+  - domain: che
+    sector: polymers
+    prompt: "Correct this rheology data and check the master curve shift factors"
+    skills: [polymer_rheology]
+  - domain: che
+    sector: polymers
+    prompt: "Is the die swell consistent with the melt viscosity and wall slip?"
+    skills: [polymer_rheology]
+  - domain: che
+    sector: electrochemistry
+    prompt: "Check the Tafel slope after iR correction and the Faraday efficiency"
+    skills: [electrode_kinetics]
+  - domain: che
+    sector: electrochemistry
+    prompt: "Is this exchange current density from a rotating disk electrode valid?"
+    skills: [electrode_kinetics]
+  - domain: che
+    sector: bioprocess
+    prompt: "Close the yield coefficient balance for this fermentation and check the oxygen uptake rate"
+    skills: [fermentation]
+  - domain: che
+    sector: bioprocess
+    prompt: "Is this chemostat steady state right? Check the flux balance analysis"
+    skills: [fermentation]
+  - domain: che
+    sector: bioprocess
+    prompt: "Check the genome-scale model prediction for this cell culture"
+    skills: [fermentation]
+  - domain: che
+    sector: sustainability
+    prompt: "Check the system boundary and co-product allocation in this life cycle inventory"
+    skills: [lca_accounting]
+  - domain: che
+    sector: sustainability
+    prompt: "Is this carbon footprint using GWP100 from ecoinvent?"
+    skills: [lca_accounting]
+  - domain: che
+    sector: sustainability
+    prompt: "Check this biogenic carbon treatment and the ISO 14044 boundary"
+    skills: [lca_accounting]
+  - domain: che
+    sector: sustainability
+    prompt: "Check the sludge age and nitrification for this activated sludge plant"
+    skills: [wastewater_treatment]
+  - domain: che
+    sector: sustainability
+    prompt: "Close the chemical oxygen demand balance and check the brine from reverse osmosis"
+    skills: [wastewater_treatment]
+  - domain: che
+    sector: sustainability
+    prompt: "Check denitrification and aeration demand for this wastewater train"
+    skills: [wastewater_treatment]
+  - domain: che
+    sector: particle_technology
+    prompt: "Check the hopper outlet with a Jenike shear cell result"
+    skills: [solids_handling]
+  - domain: che
+    sector: particle_technology
+    prompt: "Is the silo discharge rate limited by cohesion or particle segregation?"
+    skills: [solids_handling]
+  - domain: che
+    sector: experimentation
+    prompt: "Design this experiment with a response surface and check lack-of-fit"
+    skills: [pilot_doe]
+  - domain: che
+    sector: experimentation
+    prompt: "Is this fractional factorial confounded? Check the ANOVA and limit of detection"
+    skills: [pilot_doe]

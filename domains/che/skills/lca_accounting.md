@@ -1,0 +1,4 @@
+1. Record the functional unit, the system boundary, the allocation rule for co-products, and the impact method with its version. State whether biogenic carbon was counted.
+2. Match every stage to the boundary: a cradle-to-gate result cannot be added to a gate-to-gate one. Use one assessment-report version for every global-warming potential in a single figure and never mix versions.
+3. Recompute the aggregate by hand from the inventory and the characterisation factors, and close the elemental carbon balance between feedstock, product, and emitted carbon dioxide. Report carbon dioxide equivalent rather than carbon dioxide, and say which gases dominate.
+4. Retain the inventory with its source and geography, the characterisation factors with their version, the allocation, and the hand calculation.

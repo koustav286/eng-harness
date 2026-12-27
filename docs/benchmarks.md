@@ -38,6 +38,10 @@ cases:
     sector: power_energy
     prompt: "Estimate core loss and check saturation flux for a flyback transformer at 100 kHz"
     skills: [power_magnetics]
+  - domain: che
+    sector: separations
+    prompt: "Plot the crystal size distribution and confirm the MSMPR slope"
+    skills: [crystallization]
 ```
 
 `domain` is required because a sector id is only unique inside a domain: `methods` exists in both

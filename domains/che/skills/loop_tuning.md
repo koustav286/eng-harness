@@ -1,0 +1,4 @@
+1. Record the loop and its purpose, the valve fail action and the controller action sign, and the operating point. State whether the process is close to linear there.
+2. Identify a model by an independent step or relay test and report the gain, time constant, and dead time with the fitting method. Do not fit a first-order-plus-dead-time model to stiction-thinned data without saying so.
+3. Check the tuning against a stated criterion: for internal-model-control tuning the achieved closed-loop time constant must match the one chosen, and the gain must follow from the identified gain, time constant, and dead time. Re-identify after tuning and confirm the model reproduces within the stated tolerance.
+4. Retain the step-test data, the identified parameters, the tuning rule, and the closed-loop response with its measured settling time.

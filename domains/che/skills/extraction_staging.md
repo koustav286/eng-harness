@@ -1,0 +1,4 @@
+1. Record the solvent and the diluent, their mutual solubility, the temperature, the phase ratio, and whether the reported stages are equilibrium or actual.
+2. Do not build a ternary diagram from binary parameters alone. Regress the interaction parameters against measured tie-line data, then check that the computed tie-line ends lie on an independently measured binodal and obey the lever rule.
+3. Close the per-stage balance and not only the overall one: solute in the raffinate plus the extract must equal the solute fed, stage by stage, and solvent lost to the raffinate must be accounted for. Equilibrium stages are an idealisation, so state the stage efficiency and where it came from.
+4. Retain the tie-line data and its source, the parameters, the stage balance, and the measured stage efficiency. Name phase inversion and settler residence time as the constraints that decide operability.

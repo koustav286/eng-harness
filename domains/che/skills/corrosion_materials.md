@@ -1,0 +1,4 @@
+1. Record the alloy and its heat treatment, the environment, the temperature, the partial pressure of each corrosive species computed as a mole fraction times total pressure, and the in-situ pH.
+2. Select on the mechanism, not on one resistance number. Keep general, pitting, crevice, galvanic, and stress-corrosion cracking distinct, each with its own driving variable, and check the alloy against the applicable standard or service limit.
+3. Verify independently: a gravimetric coupon mass loss converted to penetration rate must agree with the electrochemical rate within about a factor of two, and the potential must sit inside the passive region of the computed stability field. A cathodic-protection design must demonstrate the protection potential at the structure, not at the anode.
+4. Retain the environment analysis, the standard applied, the coupon and electrochemical results, and the material certificate.

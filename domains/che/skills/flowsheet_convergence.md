@@ -1,0 +1,4 @@
+1. Record the property package and why it is valid across the whole flowsheet, the specifications chosen, and the degrees of freedom. Recompute the degrees of freedom rather than accepting the simulator's count.
+2. Keep a converged tear distinct from a converged flowsheet. Report the tear-stream residuals, confirm the overall component balances close, and confirm no unit sits outside its property package's range.
+3. Cross-check a key result independently: an equilibrium stage against a K-value calculation at the same temperature and pressure, or a reactor against a Gibbs minimisation. A converged recycle carrying the wrong physics converges before the error is noticed.
+4. Retain the flowsheet file, the property package and version, the residual history, the balance closure, and the independent cross-check.

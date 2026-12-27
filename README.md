@@ -9,7 +9,7 @@ model calls.
 | Domain | Covers | Skills |
 |---|---|---|
 | `eecs` | circuits, power, digital design, embedded, control, signals, robotics, algorithms, quantum | [EECS workflows](#eecs-workflows) |
-| `che` | thermodynamics, kinetics, transport, process modeling | `literature_synthesis` `derivation_check` `process_model` |
+| `che` | thermodynamics, kinetics, transport, separations, process design, safety, materials | [Chemical engineering workflows](#chemical-engineering-workflows) |
 | `mech` | statics, dynamics, FEA, fluids, tolerancing | `derivation_check` `fea_verification` `experiment_design` |
 | `tex` | LaTeX papers, equations, TikZ/PGFPlots, BibTeX, IEEE/ACM/Nature | `paper_structure` `equation_format` `figure_tikz` `bib_cleanup` |
 
@@ -148,6 +148,40 @@ eng-harness run --domain eecs --skill side_channel_analysis "Review this TVLA re
 These skills compile into model instructions and evidence templates. The separate execution plane
 enforces its own checks independently of what fits in a prompt.
 
+## Chemical engineering workflows
+
+27 workflows across fifteen practice sectors.
+
+| Sector | Workflows |
+|---|---|
+| `process_design` | `process_model` `reactor_scaleup` `flowsheet_convergence` `heat_integration` `cost_estimation` |
+| `separations` | `extraction_staging` `adsorption_cycles` `crystallization` `membrane_separation` |
+| `thermodynamics` | `property_prediction` `phase_equilibria` |
+| `kinetics_catalysis` | `catalysis_kinetics` `catalyst_deactivation` |
+| `process_safety` | `hazop_lopa` `relief_sizing` |
+| `sustainability` | `lca_accounting` `wastewater_treatment` |
+| `transport_cfd` | `cfd_verification` |
+| `process_control` | `loop_tuning` |
+| `materials_corrosion` | `corrosion_materials` |
+| `polymers` | `polymer_rheology` |
+| `electrochemistry` | `electrode_kinetics` |
+| `bioprocess` | `fermentation` |
+| `particle_technology` | `solids_handling` |
+| `experimentation` | `pilot_doe` |
+| `methods` | `literature_synthesis` `derivation_check` |
+
+The oracle is physical rather than numerical, and the four questions are the same. A flash must
+pass a tangent-plane-distance test, a rate is not intrinsic until a Weisz-Prater criterion passes,
+an MSMPR distribution must plot as a straight line, a life-cycle figure must close its elemental
+carbon balance, and a control loop is not an independent protection layer. A converged solver
+residual is not a converged solution — verification and validation are stated separately.
+
+```bash
+eng-harness list --sector separations
+eng-harness run --domain che --skill phase_equilibria "Is this flash split stable?"
+eng-harness run --domain che --skill hazop_lopa "Check the safeguard independence for this node"
+```
+
 ## EECS simulation and evidence
 
 ```bash
@@ -210,13 +244,14 @@ System-prompt tokens over the 22 queries in `benchmarks/queries.yaml`, counted w
 
 | System prompt | Mean tokens | Routed saves |
 |---|---|---|
-| All domains loaded | 9131 | 93% |
-| Whole matching domain(s) | 4108 | 85% |
-| **Routed** | **606** (550-836) | |
+| All domains loaded | 13246 | 95% |
+| Whole matching domain(s) | 4857 | 88% |
+| **Routed** | **602** (541-814) | |
 
-The library grew from 22 to 36 EECS workflows without growing the routed prompt: it moved from 597
-to 606 tokens while the everything-loaded baseline went from 5206 to 9131. Only the selected
-workflow is paid for, which is why breadth here is cheap and a wide prompt is not.
+The library grew from 22 EECS workflows to 36 EECS and 27 chemical-engineering workflows while the
+routed prompt stayed flat: 597 to 602 tokens, against an everything-loaded baseline that went from
+5206 to 13246. Only the selected workflow is paid for, which is why breadth here is cheap and a
+wide prompt is not.
 
 Reproduce with `python scripts/benchmark.py`. What these numbers do and do not show:
 
