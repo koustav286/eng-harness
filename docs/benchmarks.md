@@ -10,8 +10,9 @@ measures both, and it never mixes them in one column.
 # Free and offline: what each sector's context costs and how long assembling it takes.
 python scripts/bench_sectors.py
 
-# One sector, or a few.
-python scripts/bench_sectors.py --sector digital_silicon
+# One domain, or one sector. A sector may be given bare or as domain/sector.
+python scripts/bench_sectors.py --domain che
+python scripts/bench_sectors.py --sector eecs/digital_silicon
 python scripts/bench_sectors.py --sector power_energy --sector quantum
 
 # Price the corpus before spending anything. No price file entry is needed.
@@ -27,15 +28,21 @@ python scripts/bench_sectors.py --live --repeat 5
 ## The corpus
 
 `benchmarks/sectors.yaml` is the single source for the benchmark and for `tests/test_sectors.py`.
-Each case names a sector and the exact routing the router must produce:
+Each case names its domain pack, its sector within that domain, and the exact routing the router
+must produce:
 
 ```yaml
-version: 1
+version: 2
 cases:
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Estimate core loss and check saturation flux for a flyback transformer at 100 kHz"
     skills: [power_magnetics]
 ```
+
+`domain` is required because a sector id is only unique inside a domain: `methods` exists in both
+`eecs` and `che` and means different things in each. Every table therefore labels rows
+`domain/sector`, and the live summary groups on the pair so two domains never merge.
 
 Because the tests assert the same expectations, a benchmark number cannot come from a prompt that
 routed somewhere unexpected. If you change a trigger, `pytest tests/test_sectors.py` fails before

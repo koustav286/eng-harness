@@ -70,8 +70,8 @@ jobs:
         # Compile time is machine-specific, so this checks shape and the token columns
         # rather than asserting a wall-clock number that cannot reproduce on CI hardware.
         run: |
-          grep -q "^| Sector | Workflows | Cases | Mean tokens | Max tokens |" sector-bench.md
-          grep -q "^| Sector | Workflows | Cases | Mean tokens | Max tokens |" docs/sector-baseline.md
+          grep -q "^| Domain/sector | Workflows | Cases | Mean tokens | Max tokens |" sector-bench.md
+          grep -q "^| Domain/sector | Workflows | Cases | Mean tokens | Max tokens |" docs/sector-baseline.md
       - uses: actions/upload-artifact@v4
         with:
           name: sector-bench
