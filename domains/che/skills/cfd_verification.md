@@ -1,0 +1,4 @@
+1. Record the geometry, the boundary conditions, the turbulence model and why it applies at this Reynolds number, the near-wall treatment and the achieved y-plus, and the fluid properties.
+2. Verify the code before trusting the field: use the method of manufactured solutions or a documented benchmark with a known answer. Solve on at least three successively refined grids and report the grid convergence index with the observed order of accuracy.
+3. Validate against measurement: a tracer residence-time distribution must reproduce the measured mean and variance, and the global mass and species fluxes must close to round-off. A converged residual is not a converged solution, and one steady snapshot does not demonstrate mixing.
+4. Retain the mesh, the case files, the solver version, the grid-study table, and the comparison with measured data. Keep verification and validation distinct.

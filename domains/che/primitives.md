@@ -1,10 +1,9 @@
-- SI, molar basis; T in K, P absolute. State standard state and reference T.
-- ΔU=Q+W, W done on system. K=exp(-ΔG°/RT), in activities.
-- VLE: y φ P = x γ φsat Psat (Poynting≈1 at low P). PR/SRK: nonpolar, high P. NRTL/UNIQUAC: polar; Wilson cannot predict LLE. Name the source of binary parameters.
-- r_j in mol/(m³ s), production +; state per volume or per catalyst mass.
-- CSTR: V=F_A0 X/(-r_A) at exit. PFR: V=F_A0∫dX/(-r_A). Gas phase: include mole change and pressure drop.
-- Catalysis: check Weisz-Prater (internal) and Mears (external) before calling data intrinsic.
-- Fluxes: q=-k∇T; J=-D∇c relative to mixture velocity; N=J+xΣN.
-- Nu uses fluid k, Bi solid k. State length scale and property temperature. Correlations: give Re, Pr or Sc range and error.
-- Exchangers: Q=UAFΔT_lm; 1/U includes wall and fouling R_f; name the area basis.
-- Balance: in - out + generation = accumulation. Close mass before energy.
+- SI, molar; T in K, P absolute. State standard state, reference T, and heating-value basis.
+- Balance: in − out + generation = accumulation. Close mass before energy, elements before species.
+- K=exp(−ΔG°/RT) in activities; k_f/k_r=K; Gibbs-Duhem constrains activity models.
+- r_j mol/(m³ s), production +; per volume or per catalyst mass. CSTR V=F_A0X/(−r_A); PFR V=F_A0∫dX/(−r_A); gas phase: mole change and ΔP.
+- q=−k∇T; J=−D∇c vs mixture velocity; N=J+xΣN. Nu takes fluid k, Bi solid k. Give length scale and Re/Pr range.
+- Q=UAFΔT_lm; 1/U has wall and fouling R_f; name the area basis.
+- Verification ≠ validation: a converged residual is not a converged solution.
+- A control loop is not an independent protection layer; credit a safeguard only with a proof-test interval.
+- Tool work: plans vs verified runs; confirm access, authorization, device limits. Recompute from raw output: a tool's report is a claim, not evidence.

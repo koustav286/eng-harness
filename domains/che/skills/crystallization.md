@@ -1,0 +1,4 @@
+1. Record the solute and solvent, the solubility curve with its source and temperature range, the supersaturation definition used, and whether the operation is seeded.
+2. Do not write a population balance and then treat growth as size-independent without saying so. Keep the supersaturation ratio distinct from its logarithm, and treat the metastable zone width as a measured quantity rather than a guess.
+3. Test the distribution: an MSMPR size distribution must plot as a straight line of log population density against size, with a slope of minus one over the growth rate times the residence time. Inconsistent moments, or a yield that disagrees with a mass balance on an independent solubility curve, mean the model is wrong.
+4. Report the size basis and whether fines were dissolved. Retain the solubility data, the metastable zone measurement, the distribution, and the seed policy.

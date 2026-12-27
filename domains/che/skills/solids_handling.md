@@ -1,0 +1,4 @@
+1. Record the material, its particle size distribution and moisture, the hopper geometry and outlet size, the wall friction, and the flow pattern, mass flow or funnel flow.
+2. Measure the flow properties rather than assuming them: the angle of repose and the wall friction from a shear-cell test set the minimum outlet. Do not apply a mass-flow design to a funnel-flow silo, and do not extrapolate a discharge correlation past the diameter ratio it was fitted over.
+3. Verify the discharge rate against the correlation for the geometry and against a measured rate on a like-for-like material, then check segregation and cohesion as the mechanisms that break a design that works on paper.
+4. Retain the size distribution, the shear-cell results, the geometry, the correlation with its validity range, and the measured rate.

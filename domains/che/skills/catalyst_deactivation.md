@@ -1,0 +1,4 @@
+1. Record the time on stream, the feed and any poisons, the temperature history, and the mechanism proposed: coke, sintering, poisoning, or fouling.
+2. Do not fit a decay law to a drift. Close the carbon balance with a post-mortem measurement such as thermogravimetry, and count the surviving sites by chemisorption. Attribute the loss only to what the accounting supports.
+3. Test the mechanism. Sintering is implausible well below the Tammann temperature, and a decline shared by every feed is more likely equilibrium-limited than deactivation. Require decay curves from different feeds to collapse onto one activity function before accepting the model.
+4. Retain the time-on-stream data, the carbon and site analyses, the fitted decay parameters with their range, and the regeneration conditions tested.

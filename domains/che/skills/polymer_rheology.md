@@ -1,0 +1,4 @@
+1. Record the polymer, its molar mass and distribution, the temperature, and the geometry used. State whether the measurement is steady shear, oscillatory, or extensional.
+2. Correct the raw data: apply a Weissenberg-Rabinowitsch correction to capillary data and a Bagley correction for pressure losses, and report apparent against corrected viscosity explicitly.
+3. Test the data before fitting: the storage and loss moduli must satisfy the Kramers-Kronig relation over the measured range, and a time-temperature superposition must collapse onto one master curve with stated shift factors. Discard data inside the transducer's compliance range.
+4. Report the zero-shear viscosity, the cross-over frequency, and the model with its validity range. Retain the raw sweep, the corrections, and the master curve with its shift factors.
