@@ -1,0 +1,4 @@
+1. Record the factors and their ranges, the response and its measurement uncertainty, the replicate structure, and the randomisation. State the objective: screening, optimisation, or robustness.
+2. Match the design to the objective. A resolution three fraction confounds main effects with two-factor interactions, so it screens and does not optimise, and a single replicate cannot support an interaction claim without an estimate of error.
+3. Validate out of sample before calling the response surface predictive. Check lack-of-fit against the replicate variance, do not extrapolate past the design region, and confirm the measurement system against a reference material or certified standard with its expanded uncertainty.
+4. Retain the design matrix, the raw results, the analysis with its residuals, the validation runs, and the calibration record.

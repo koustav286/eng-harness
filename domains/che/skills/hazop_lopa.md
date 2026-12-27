@@ -1,0 +1,4 @@
+1. Record the node boundaries, the design intent, the guide words applied, and the team. State which safeguards are independent protection layers and why each qualifies.
+2. Test the independence claim: a basic control loop is not a protection layer, and two instruments sharing a transmitter, an impulse line, or a supply count once. Credit only what has a stated proof-test interval and an achieved probability of failure on demand.
+3. Verify rather than quote: the initiating-event frequency, the conditional modifiers, and the target risk reduction must reproduce the layer arithmetic. Confirm each relief case with the scenario that governs it, which is often a fire and not a blocked outlet.
+4. Retain the worksheet, the node drawings, the layer register with its proof-test basis, and the governing scenario for each relief case.

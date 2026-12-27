@@ -1,0 +1,4 @@
+1. Record the electrode, the catalyst loading, the geometric and electrochemically active areas, the electrolyte, and the reference electrode. State the current-density basis.
+2. Correct before interpreting: remove the ohmic drop, and give the Tafel slope against the corrected potential. Check the slope is consistent with a transfer coefficient between zero and one.
+3. Close the balances: the product measured must equal the Faraday-integrated charge for the stated reaction, and a rotating-disk measurement must sit in the mass-transfer-corrected region. Confirm impedance data pass a Kramers-Kronig check before fitting an equivalent circuit.
+4. Report the cell voltage at a stated current density with the energy efficiency and its basis, higher or lower heating value. Retain the raw polarisation and impedance data, the correction, and the efficiency calculation.

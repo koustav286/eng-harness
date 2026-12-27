@@ -12,3 +12,5 @@ build/
 ._*
 .DS_Store
 Thumbs.db
+sector-bench.json
+sector-bench.md

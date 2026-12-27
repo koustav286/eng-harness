@@ -1,0 +1,4 @@
+1. Record the influent characterisation with its basis, the treatment train, the solids retention time, the temperature, and the discharge limits.
+2. Keep the measures distinct: filtered against total organic matter, the oxygen demand under the actual oxygen limitation, and the individual nitrogen species. Compute the alkalinity consumed by nitrification and the oxygen demand per unit nitrogen oxidised rather than estimating them.
+3. Close the balances on organic matter, nitrogen, and solids: influent equals effluent plus waste sludge plus what was oxidised. Include the nitrogen recycled in the reject liquor, which changes the required solids retention time.
+4. Retain the influent analysis, the train configuration, the balance closure, and the effluent results against the permit limits. For a membrane stage, check the recovery against the sparingly soluble salt limit.

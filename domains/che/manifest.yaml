@@ -1,50 +1,340 @@
 id: che
 name: Chemical Engineering
-description: Thermodynamics, reaction kinetics, transport phenomena, process modeling.
+description: Thermodynamics, reaction kinetics, transport phenomena, separations, process design, safety, materials, and process modeling.
 triggers:
-  - thermodynamics
-  - equation of state
-  - fugacity
-  - activity coefficient
-  - vapor liquid equilibrium
-  - vle
-  - distillation
-  - absorption column
-  - reaction kinetics
-  - kinetics
-  - rate law
-  - arrhenius
-  - catalyst
-  - reactor
-  - cstr
-  - pfr
-  - packed bed
-  - fluidized bed
-  - mass transfer
-  - heat transfer
-  - heat exchanger
-  - fouling
-  - diffusion
-  - transport phenomena
-  - mass balance
-  - energy balance
-  - process model
-  - flowsheet
-  - aspen
-  - chemical process
-  - membrane separation
-  - polymerization
+  - "thermodynamics"
+  - "equation of state"
+  - "fugacity"
+  - "activity coefficient"
+  - "vapor liquid equilibrium"
+  - "vle"
+  - "distillation"
+  - "absorption column"
+  - "reaction kinetics"
+  - "kinetics"
+  - "rate law"
+  - "arrhenius"
+  - "catalyst"
+  - "reactor"
+  - "cstr"
+  - "pfr"
+  - "packed bed"
+  - "fluidized bed"
+  - "mass transfer"
+  - "heat transfer"
+  - "heat exchanger"
+  - "fouling"
+  - "diffusion"
+  - "transport phenomena"
+  - "mass balance"
+  - "energy balance"
+  - "process model"
+  - "flowsheet"
+  - "aspen"
+  - "chemical process"
+  - "membrane separation"
+  - "polymerization"
+  - "nist webbook"
+  - "refprop"
+  - "coolprop"
+  - "joback"
+  - "unifac"
+  - "clausius-clapeyron"
+  - "thermophysical property"
+  - "rachford-rice"
+  - "tangent plane distance"
+  - "herington test"
+  - "retrograde condensation"
+  - "pc-saft"
+  - "dew point"
+  - "flash calculation"
+  - "azeotrope"
+  - "binodal"
+  - "weisz-prater"
+  - "madon-boudart"
+  - "koros-nowak"
+  - "turnover frequency"
+  - "degree of rate control"
+  - "thiele modulus"
+  - "apparent activation energy"
+  - "time on stream"
+  - "coke laydown"
+  - "tammann temperature"
+  - "sintering"
+  - "site titration"
+  - "openfoam"
+  - "grid convergence index"
+  - "manufactured solution"
+  - "tracer rtd"
+  - "danckwerts"
+  - "lid-driven cavity"
+  - "runaway reaction"
+  - "villermaux-dushman"
+  - "blend time"
+  - "mtsr"
+  - "adiabatic temperature rise"
+  - "equation-oriented"
+  - "pyomo"
+  - "idaes"
+  - "tear stream"
+  - "degrees of freedom"
+  - "recycle convergence"
+  - "pinch analysis"
+  - "composite curve"
+  - "grand composite"
+  - "minimum utility"
+  - "heat integration"
+  - "capital cost"
+  - "lang factor"
+  - "cepci"
+  - "aace class"
+  - "installed cost"
+  - "liquid-liquid extraction"
+  - "mixer-settler"
+  - "tie line"
+  - "raffinate"
+  - "phase inversion"
+  - "pressure swing adsorption"
+  - "breakthrough curve"
+  - "iast"
+  - "working capacity"
+  - "ion exchange"
+  - "cyclic steady state"
+  - "crystallization"
+  - "supersaturation"
+  - "metastable zone"
+  - "population balance"
+  - "crystal size distribution"
+  - "msmpr"
+  - "reverse osmosis"
+  - "ultrafiltration"
+  - "concentration polarization"
+  - "salt rejection"
+  - "water recovery"
+  - "permeate"
+  - "loop tuning"
+  - "fopdt"
+  - "dead time"
+  - "internal model control"
+  - "valve stiction"
+  - "plantwide control"
+  - "step test"
+  - "hazop"
+  - "lopa"
+  - "sil verification"
+  - "independent protection layer"
+  - "relief valve"
+  - "flare header"
+  - "overpressure"
+  - "psv sizing"
+  - "two-phase relief"
+  - "rupture disc"
+  - "corrosion rate"
+  - "pitting"
+  - "crevice corrosion"
+  - "sour service"
+  - "h2s partial pressure"
+  - "pourbaix"
+  - "passive film"
+  - "cathodic protection"
+  - "nace mr0175"
+  - "chloride scc"
+  - "rheology"
+  - "viscoelastic"
+  - "shear rate"
+  - "melt viscosity"
+  - "die swell"
+  - "master curve"
+  - "gel point"
+  - "creep compliance"
+  - "extensional viscosity"
+  - "wall slip"
+  - "tafel slope"
+  - "faraday efficiency"
+  - "exchange current density"
+  - "pem electrolyser"
+  - "butler-volmer"
+  - "rotating disk electrode"
+  - "electrode kinetics"
+  - "overpotential"
+  - "fermentation"
+  - "chemostat"
+  - "oxygen uptake rate"
+  - "yield coefficient"
+  - "flux balance analysis"
+  - "genome-scale model"
+  - "cell culture"
+  - "downstream recovery"
+  - "life cycle inventory"
+  - "carbon footprint"
+  - "scope 3 emissions"
+  - "gwp100"
+  - "ecoinvent"
+  - "co-product allocation"
+  - "system boundary"
+  - "co2e"
+  - "iso 14044"
+  - "biogenic carbon"
+  - "wastewater"
+  - "activated sludge"
+  - "sludge age"
+  - "nitrification"
+  - "denitrification"
+  - "chemical oxygen demand"
+  - "brine"
+  - "turbidity"
+  - "aeration"
+  - "hopper"
+  - "silo"
+  - "angle of repose"
+  - "jenike"
+  - "geldart"
+  - "particle segregation"
+  - "shear cell"
+  - "design of experiments"
+  - "response surface"
+  - "fractional factorial"
+  - "lack-of-fit"
+  - "anova"
+  - "calibration curve"
+  - "limit of detection"
+  - "method validation"
+  - "pilot scale-up"
+  - "chemometrics"
 token_budget: 900
 dependencies: []
 skills:
   - name: literature_synthesis
-    description: Compare models, correlations, or data across sources.
+    description: "Compare models, correlations, or data across sources."
     triggers: [compare, comparison, literature, review, survey, models, correlation, state of the art]
+    sector: methods
     output_schema: comparison_matrix.md
   - name: derivation_check
-    description: Verify balances, rate laws, and design equations.
+    description: "Verify balances, rate laws, and design equations."
     triggers: [verify, check, derive, derivation, prove, show that]
+    sector: methods
     output_schema: check_table.md
   - name: process_model
-    description: Build a solvable process or reactor model.
+    description: "Build a solvable process or reactor model."
     triggers: [simulate, simulation, size, sizing, design, optimize, flowsheet, solve]
+    sector: process_design
+  - name: property_prediction
+    description: "Check thermophysical properties and their correlations for consistency."
+    triggers: [nist webbook, refprop, coolprop, joback, acentric factor, unifac, clausius-clapeyron, dipr 801, thermophysical property]
+    sector: thermodynamics
+    output_schema: verification_report.md
+  - name: phase_equilibria
+    description: "Solve and validate flash and phase-equilibrium calculations."
+    triggers: [rachford-rice, tangent plane distance, herington test, retrograde condensation, pc-saft, dew point, flash calculation, binodal, azeotrope]
+    sector: thermodynamics
+    output_schema: verification_report.md
+  - name: catalysis_kinetics
+    description: "Establish that a measured rate is intrinsic before fitting kinetics."
+    triggers: [weisz-prater, madon-boudart, koros-nowak, turnover frequency, degree of rate control, thiele modulus, apparent activation energy, intrinsic kinetics]
+    sector: kinetics_catalysis
+    output_schema: verification_report.md
+  - name: catalyst_deactivation
+    description: "Attribute catalyst deactivation to a mechanism with a material balance."
+    triggers: [time on stream, coke laydown, tammann temperature, sintering, site titration, catalyst regeneration, deactivation]
+    sector: kinetics_catalysis
+    output_schema: verification_report.md
+  - name: cfd_verification
+    description: "Verify and validate a CFD solution before trusting the field."
+    triggers: [openfoam, grid convergence index, manufactured solution, tracer rtd, danckwerts, lid-driven cavity, mesh independence, solution verification]
+    sector: transport_cfd
+    output_schema: verification_report.md
+  - name: reactor_scaleup
+    description: "Scale a reactor on governing quantities and check thermal safety."
+    triggers: [semenov, van heerden, runaway reaction, villermaux-dushman, blend time, rushton power number, mtsr, adiabatic temperature rise, reactor scale-up]
+    sector: process_design
+    output_schema: verification_report.md
+  - name: flowsheet_convergence
+    description: "Distinguish a converged flowsheet from a converged solver."
+    triggers: [equation-oriented, pyomo, idaes, dwsim, cape-open, tear stream, degrees of freedom, ipopt, recycle convergence]
+    sector: process_design
+    output_schema: verification_report.md
+  - name: heat_integration
+    description: "Target minimum utility and design a heat-exchanger network."
+    triggers: [pinch analysis, composite curve, grand composite, problem table, minimum utility, delta t min, heat integration]
+    sector: process_design
+    output_schema: verification_report.md
+  - name: cost_estimation
+    description: "State an estimate's class and accuracy before quoting a number."
+    triggers: [capital cost, lang factor, cepci, six-tenths rule, aace class, contingency, installed cost, cost index]
+    sector: process_design
+    output_schema: verification_report.md
+  - name: extraction_staging
+    description: "Validate liquid-liquid extraction staging against measured tie-lines."
+    triggers: [liquid-liquid extraction, mixer-settler, tie line, raffinate, solvent-to-feed ratio, phase inversion, extraction stage]
+    sector: separations
+    output_schema: verification_report.md
+  - name: adsorption_cycles
+    description: "Check adsorption, pressure-swing, and ion-exchange models against balances."
+    triggers: [pressure swing adsorption, breakthrough curve, iast, working capacity, ion exchange, cyclic steady state, adsorption isotherm]
+    sector: separations
+    output_schema: verification_report.md
+  - name: crystallization
+    description: "Validate crystallizer models against solubility and a size distribution."
+    triggers: [crystallization, supersaturation, metastable zone, population balance, crystal size distribution, msmpr, seeding]
+    sector: separations
+    output_schema: verification_report.md
+  - name: membrane_separation
+    description: "Check membrane and osmotic separation against the real driving force."
+    triggers: [reverse osmosis, ultrafiltration, concentration polarization, salt rejection, water recovery, membrane flux, permeate]
+    sector: separations
+    output_schema: verification_report.md
+  - name: loop_tuning
+    description: "Identify a process model and tune a loop against a stated criterion."
+    triggers: [loop tuning, fopdt, dead time, internal model control, valve stiction, plantwide control, step test]
+    sector: process_control
+    output_schema: verification_report.md
+  - name: hazop_lopa
+    description: "Test safeguard independence and reproducing layer arithmetic."
+    triggers: [hazop, lopa, sil verification, independent protection layer, probability of failure on demand, safety instrumented function, risk graph]
+    sector: process_safety
+    output_schema: verification_report.md
+  - name: relief_sizing
+    description: "Size relief and flare systems for the governing scenario and phase."
+    triggers: [relief valve, flare header, overpressure protection, psv sizing, two-phase relief, back pressure, rupture disc]
+    sector: process_safety
+    output_schema: verification_report.md
+  - name: corrosion_materials
+    description: "Select materials on mechanism and verify the corrosion rate independently."
+    triggers: [corrosion rate, pitting, crevice corrosion, sour service, h2s partial pressure, pourbaix, passive film, cathodic protection, nace mr0175, chloride scc]
+    sector: materials_corrosion
+    output_schema: verification_report.md
+  - name: polymer_rheology
+    description: "Correct and validate rheology data before fitting a model."
+    triggers: [rheology, viscoelastic, shear rate, melt viscosity, die swell, master curve, gel point, creep compliance, extensional viscosity, wall slip]
+    sector: polymers
+    output_schema: verification_report.md
+  - name: electrode_kinetics
+    description: "Correct electrode data and close the Faraday balance."
+    triggers: [tafel slope, faraday efficiency, exchange current density, pem electrolyser, butler-volmer, rotating disk electrode, electrode kinetics, overpotential]
+    sector: electrochemistry
+    output_schema: verification_report.md
+  - name: fermentation
+    description: "Close elemental and oxygen balances on a bioprocess."
+    triggers: [fermentation, chemostat, oxygen uptake rate, yield coefficient, flux balance analysis, genome-scale model, cell culture, downstream recovery]
+    sector: bioprocess
+    output_schema: verification_report.md
+  - name: lca_accounting
+    description: "Audit a life-cycle result against its boundary and version."
+    triggers: [life cycle inventory, carbon footprint, scope 3 emissions, gwp100, ecoinvent, co-product allocation, system boundary, co2e, iso 14044, biogenic carbon]
+    sector: sustainability
+    output_schema: verification_report.md
+  - name: wastewater_treatment
+    description: "Close the organic, nitrogen, and solids balances on a treatment train."
+    triggers: [wastewater, activated sludge, sludge age, nitrification, denitrification, chemical oxygen demand, brine, turbidity, aeration]
+    sector: sustainability
+    output_schema: verification_report.md
+  - name: solids_handling
+    description: "Design hoppers and discharge on measured flow properties."
+    triggers: [hopper, silo, angle of repose, jenike, geldart, particle segregation, shear cell, discharge rate]
+    sector: particle_technology
+    output_schema: verification_report.md
+  - name: pilot_doe
+    description: "Match a designed experiment to its objective and validate out of sample."
+    triggers: [design of experiments, response surface, fractional factorial, lack-of-fit, anova, calibration curve, limit of detection, method validation, pilot scale-up, chemometrics]
+    sector: experimentation
+    output_schema: verification_report.md

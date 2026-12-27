@@ -1,0 +1,4 @@
+1. Record the compound and its identifier, the phase, the temperature and pressure range, and the reference state, whether formation or absolute and ideal-gas or real. Name the source of every constant.
+2. Prefer a measured correlation or a reference compilation over a group-contribution estimate, and say which was used. Joback or UNIFAC is an estimate: report its uncertainty rather than four significant figures.
+3. Check consistency before use. The Clausius-Clapeyron slope of ln P against 1/T must equal minus the enthalpy of vaporisation over R, the heat capacity must stay positive and smooth, and nothing may be extrapolated past the critical point or outside the fitted range.
+4. Compare against an independent compilation such as the NIST WebBook at the same conditions and state the discrepancy. Retain the source and its revision, the fitted range, and the comparison table.

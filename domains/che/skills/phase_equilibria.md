@@ -1,0 +1,4 @@
+1. Record the components, the temperature and pressure, and the model and why it applies: an equation of state for nonpolar or high pressure, an activity model for polar mixtures, and never Wilson where a liquid-liquid split is possible. Give every binary interaction parameter with its source.
+2. Solve the flash properly: check that the Rachford-Rice root lies between zero and one, reject the trivial unity-K solution, and confirm the split is stable by a tangent-plane-distance test. Name the stability method used.
+3. Test the model, not only the solver. Apply a Gibbs-Duhem or Herington consistency test to the binary data, and confirm a known azeotrope or a mutual-solubility limit is reproduced. A model that misses an azeotrope cannot be used for that pair.
+4. Compare bubble and dew points against independent data or a second property package and state where they disagree. Retain the parameter set, the data it was fitted to, and the validation points.

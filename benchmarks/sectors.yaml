@@ -4,233 +4,581 @@
 # produce: `skills` is the exact selection, best match first. Tests assert both, so
 # a change to a trigger or a sector shows up here rather than in a live benchmark.
 #
-# sector: must match skills[].sector for the first expected skill in the manifest.
+# domain:  the domain pack the router must select, e.g. eecs or che.
+# sector:  must match skills[].sector for the first expected skill in that manifest.
 # prompt: what a user would actually type; keep it self-contained.
 
-version: 1
+version: 2
 cases:
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Verify the stability claim for this PID controller with a 20 ms loop delay"
     skills: [derivation_check]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Check this derivation of the Lyapunov function for a nonlinear plant"
     skills: [derivation_check]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Prove that this observer converges and show that the gain bounds hold for the state space model"
     skills: [derivation_check]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Implement the extended Kalman filter from this paper in Python"
     skills: [paper_to_code]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Reproduce the pseudocode for this scheduling algorithm and test it"
     skills: [paper_to_code]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Turn this paper to code: port the algorithm and keep the reference numbers"
     skills: [paper_to_code]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Design an experiment to benchmark two SLAM pipelines on a TurtleBot"
     skills: [experiment_design]
-  - sector: methods
+  - domain: eecs
+    sector: methods
     prompt: "Plan an ablation study and decide how to measure the trial outcomes for this controller"
     skills: [experiment_design]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Set up an ngspice transient run for a buck converter netlist"
     skills: [circuit_simulation]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Write a SPICE netlist for this power electronics stage and check the operating point"
     skills: [circuit_simulation]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Run a power flow study for a feeder in OpenDSS"
     skills: [power_systems]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Compare PyPSA and MATPOWER results for this renewable build-out"
     skills: [power_systems]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Estimate core loss and check saturation flux for a flyback transformer at 100 kHz"
     skills: [power_magnetics]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Compute leakage inductance and the winding window for this inductor"
     skills: [power_magnetics]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Check relay coordination and arc flash for a 13.8 kV feeder"
     skills: [grid_protection]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Verify fault current against IEC 60909 before setting the breaker duty"
     skills: [grid_protection]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Review coulomb counting drift and cell balancing for a 16s pack"
     skills: [battery_management]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Is this capacity fade claim supported by a reference performance test?"
     skills: [battery_management]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Is the PDN target impedance met across the decap band?"
     skills: [power_integrity]
-  - sector: power_energy
+  - domain: eecs
+    sector: power_energy
     prompt: "Find plane resonance and anti-resonance peaks in this power integrity model"
     skills: [power_integrity]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Review a KiCad PCB stack-up and return paths before fabrication"
     skills: [pcb_review]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Check signal integrity and EMC risk on this PCB layout"
     skills: [pcb_review]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Check process corner skew in this PDK model card"
     skills: [device_pdk]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Compare TCAD doping profile against this wafer e-test"
     skills: [device_pdk]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Compute junction temperature and derating margins for the regulator"
     skills: [thermal_reliability]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Convert this HTOL failure set to a fit rate and compare with the MTBF claim"
     skills: [thermal_reliability]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Plan radiated emissions pre-compliance with a LISN and quasi-peak detector"
     skills: [emi_compliance]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Is this CISPR conducted emissions margin real, given the antenna factor?"
     skills: [emi_compliance]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Review DFM: annular ring, panelization and microsection coupons"
     skills: [pcb_fabrication]
-  - sector: silicon_process
+  - domain: eecs
+    sector: silicon_process
     prompt: "Does this data package meet IPC-A-600 class 2? Check the flying probe plan"
     skills: [pcb_fabrication]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Review a cocotb testbench for reset and backpressure on this Verilog FIFO"
     skills: [rtl_verification]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Plan formal verification and a testbench for this SystemVerilog block"
     skills: [rtl_verification]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Compare Vivado FPGA timing closure across two builds"
     skills: [digital_implementation]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Review Yosys and OpenROAD place and route reports for this ASIC"
     skills: [digital_implementation]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Why is the initiation interval 4 after the pragma?"
     skills: [hls_accelerators]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Co-simulate this hls4ml accelerator against the software model"
     skills: [hls_accelerators]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Sanity check gem5 IPC and roofline for the memcpy kernel"
     skills: [architecture_performance]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Is this cache hierarchy change really a speedup in ChampSim?"
     skills: [architecture_performance]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Is the ATPG stuck-at coverage real, and what is the fault simulation result?"
     skills: [design_for_test]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Plan scan insertion and MBIST for this block and bound the pattern count"
     skills: [design_for_test]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Generate the register map and check W1C and reset value semantics"
     skills: [register_map]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Do the SystemRDL and IP-XACT descriptions agree with the RTL?"
     skills: [register_map]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Round-trip this GDSII and OASIS layout and compare the SPEF"
     skills: [eda_interop]
-  - sector: digital_silicon
+  - domain: eecs
+    sector: digital_silicon
     prompt: "Parse this VCD waveform in GTKWave and check for drops on rewrite"
     skills: [eda_interop]
-  - sector: safety_security
+  - domain: eecs
+    sector: safety_security
     prompt: "Derive ASIL and PMHF for this ISO 26262 safety goal"
     skills: [functional_safety]
-  - sector: safety_security
+  - domain: eecs
+    sector: safety_security
     prompt: "Check the MC/DC evidence against IEC 61508 and the FMEDA"
     skills: [functional_safety]
-  - sector: safety_security
+  - domain: eecs
+    sector: safety_security
     prompt: "Run a TVLA t-test on these power traces and attempt key recovery"
     skills: [side_channel_analysis]
-  - sector: safety_security
+  - domain: eecs
+    sector: safety_security
     prompt: "Is this masking scheme enough? Check trace alignment and leakage assessment"
     skills: [side_channel_analysis]
-  - sector: safety_security
+  - domain: eecs
+    sector: safety_security
     prompt: "Plan a clock glitch and crowbar fault injection campaign with a control arm"
     skills: [fault_injection]
-  - sector: safety_security
+  - domain: eecs
+    sector: safety_security
     prompt: "Report the success rate for this EM pulse fault injection run"
     skills: [fault_injection]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Analyze saved IQ samples from a GNU Radio flowgraph for aliasing"
     skills: [signal_analysis]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Validate the S parameters from this scikit-rf measurement"
     skills: [signal_analysis]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Simulate a patch antenna radiation pattern and check directivity and VSWR"
     skills: [rf_antenna]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Compare this balun measurement with a method of moments model"
     skills: [rf_antenna]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Check passivity and causality of these touchstone files, then the eye diagram"
     skills: [serial_links]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Is this jitter and bathtub curve consistent with the IBIS-AMI model?"
     skills: [serial_links]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Is this LDPC coding gain real? Plot BER against Eb/N0 with OFDM"
     skills: [comms_dsp]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Check the constellation EVM and equalizer under Rayleigh fading"
     skills: [comms_dsp]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Check the ring resonator S-matrix and coupling loss across WDM channels"
     skills: [photonics]
-  - sector: rf_photonics
+  - domain: eecs
+    sector: rf_photonics
     prompt: "Compare this Mach-Zehnder FDTD model with the analytic transfer matrix"
     skills: [photonics]
-  - sector: sensing_edge
+  - domain: eecs
+    sector: sensing_edge
     prompt: "Plan firmware flashing checks and serial log capture for a hardware-in-the-loop fixture"
     skills: [embedded_validation]
-  - sector: sensing_edge
+  - domain: eecs
+    sector: sensing_edge
     prompt: "Set up pyvisa instrument control for a hardware in the loop test"
     skills: [embedded_validation]
-  - sector: sensing_edge
+  - domain: eecs
+    sector: sensing_edge
     prompt: "Compute Allan deviation and bias instability from this IMU log"
     skills: [mems_sensor_fusion]
-  - sector: sensing_edge
+  - domain: eecs
+    sector: sensing_edge
     prompt: "Check NEES consistency for the attitude estimation filter"
     skills: [mems_sensor_fusion]
-  - sector: sensing_edge
+  - domain: eecs
+    sector: sensing_edge
     prompt: "Plan power sequencing checks and a boundary scan JTAG chain for bring-up"
     skills: [board_bringup]
-  - sector: sensing_edge
+  - domain: eecs
+    sector: sensing_edge
     prompt: "First article test: check pin mux and reset deassert with a logic analyzer"
     skills: [board_bringup]
-  - sector: control_robotics
+  - domain: eecs
+    sector: control_robotics
     prompt: "Use system identification to fit a plant model for model predictive control"
     skills: [control_modeling]
-  - sector: control_robotics
+  - domain: eecs
+    sector: control_robotics
     prompt: "Compare two MPC tuning runs in Simulink before committing"
     skills: [control_modeling]
-  - sector: control_robotics
+  - domain: eecs
+    sector: control_robotics
     prompt: "Set up a control simulation and report the achieved closed loop bandwidth"
     skills: [control_modeling]
-  - sector: quantum
+  - domain: eecs
+    sector: quantum
     prompt: "Compare ideal and noisy Qiskit results for a Bell-state quantum circuit"
     skills: [quantum_simulation]
-  - sector: quantum
+  - domain: eecs
+    sector: quantum
     prompt: "Validate this quantum simulation against an exact statevector"
     skills: [quantum_simulation]
-  - sector: quantum
+  - domain: eecs
+    sector: quantum
     prompt: "Fit coherence time and report randomized benchmarking with readout fidelity"
     skills: [quantum_hardware]
-  - sector: quantum
+  - domain: eecs
+    sector: quantum
     prompt: "Check the gate set tomography result against the transmon coherence budget"
     skills: [quantum_hardware]
-  - sector: agent_tooling
+  - domain: eecs
+    sector: agent_tooling
     prompt: "Review the pretooluse and posttooluse hooks for a safety interlock"
     skills: [mcp_workflow_review]
-  - sector: agent_tooling
+  - domain: eecs
+    sector: agent_tooling
     prompt: "Specify MCP tool boundaries and elicitation for a device interlock"
     skills: [mcp_workflow_review]
+  - domain: che
+    sector: methods
+    prompt: "Compare heat exchanger fouling models for crude preheat trains"
+    skills: [literature_synthesis]
+  - domain: che
+    sector: methods
+    prompt: "Review the literature and compare the correlations for catalyst deactivation"
+    skills: [literature_synthesis]
+  - domain: che
+    sector: methods
+    prompt: "Derive and check the rate law for a Langmuir-Hinshelwood catalyst"
+    skills: [derivation_check]
+  - domain: che
+    sector: methods
+    prompt: "Verify this energy balance derivation for the reactor"
+    skills: [derivation_check]
+  - domain: che
+    sector: methods
+    prompt: "Check the stoichiometry and mass balance for this reaction scheme"
+    skills: [derivation_check]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Get the vapour pressure from the NIST WebBook and check Clausius-Clapeyron"
+    skills: [property_prediction]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Estimate the acentric factor with Joback and check it against REFPROP"
+    skills: [property_prediction]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Solve the Rachford-Rice flash and run a tangent plane distance test"
+    skills: [phase_equilibria]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Check the azeotrope and dew point for this binary with PC-SAFT"
+    skills: [phase_equilibria]
+  - domain: che
+    sector: thermodynamics
+    prompt: "Run the Herington test on these VLE data before fitting parameters"
+    skills: [phase_equilibria]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Apply the Weisz-Prater criterion to this catalyst pellet before calling the rate intrinsic"
+    skills: [catalysis_kinetics]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Is this turnover frequency real? Run a Madon-Boudart test on the catalyst"
+    skills: [catalysis_kinetics]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Is this loss sintering or coke? Check time on stream and site titration"
+    skills: [catalyst_deactivation]
+  - domain: che
+    sector: kinetics_catalysis
+    prompt: "Compare the Tammann temperature with the observed coke laydown"
+    skills: [catalyst_deactivation]
+  - domain: che
+    sector: transport_cfd
+    prompt: "Run a grid convergence index study on this OpenFOAM case"
+    skills: [cfd_verification]
+  - domain: che
+    sector: transport_cfd
+    prompt: "Verify this CFD result with a manufactured solution and a tracer RTD"
+    skills: [cfd_verification]
+  - domain: che
+    sector: transport_cfd
+    prompt: "Run the lid-driven cavity benchmark case in OpenFOAM"
+    skills: [cfd_verification]
+  - domain: che
+    sector: process_design
+    prompt: "Simulate a non-isothermal CSTR and size the cooling jacket"
+    skills: [process_model]
+  - domain: che
+    sector: process_design
+    prompt: "Solve the mass balance for this process model and optimise the reactor size"
+    skills: [process_model]
+  - domain: che
+    sector: process_design
+    prompt: "Check the runaway reaction risk and MTSR for this reactor scale-up"
+    skills: [reactor_scaleup]
+  - domain: che
+    sector: process_design
+    prompt: "Estimate the adiabatic temperature rise and blend time for scale-up"
+    skills: [reactor_scaleup]
+  - domain: che
+    sector: process_design
+    prompt: "The flowsheet recycle convergence is poor in Aspen; check the degrees of freedom"
+    skills: [flowsheet_convergence]
+  - domain: che
+    sector: process_design
+    prompt: "Compare DWSIM and IDAES results for this equation-oriented model"
+    skills: [flowsheet_convergence]
+  - domain: che
+    sector: process_design
+    prompt: "Run a pinch analysis and find the minimum utility target"
+    skills: [heat_integration]
+  - domain: che
+    sector: process_design
+    prompt: "Build the composite curve and grand composite for this heat integration study"
+    skills: [heat_integration]
+  - domain: che
+    sector: process_design
+    prompt: "What does the problem table give as minimum utility for this heat transfer network?"
+    skills: [heat_integration]
+  - domain: che
+    sector: process_design
+    prompt: "Estimate the capital cost with a Lang factor and state the AACE class"
+    skills: [cost_estimation]
+  - domain: che
+    sector: process_design
+    prompt: "Rescale this installed cost with the CEPCI and check the six-tenths rule"
+    skills: [cost_estimation]
+  - domain: che
+    sector: process_design
+    prompt: "What contingency belongs in this AACE class 3 estimate?"
+    skills: [cost_estimation]
+  - domain: che
+    sector: separations
+    prompt: "Check the tie line and raffinate composition for this mixer-settler"
+    skills: [extraction_staging]
+  - domain: che
+    sector: separations
+    prompt: "Is this liquid-liquid extraction stage count right? Check the binodal"
+    skills: [extraction_staging]
+  - domain: che
+    sector: separations
+    prompt: "Review the breakthrough curve and working capacity for this pressure swing adsorption cycle"
+    skills: [adsorption_cycles]
+  - domain: che
+    sector: separations
+    prompt: "Use IAST to get the mixture loading and check cyclic steady state"
+    skills: [adsorption_cycles]
+  - domain: che
+    sector: separations
+    prompt: "Is this ion exchange working capacity right for the feed?"
+    skills: [adsorption_cycles]
+  - domain: che
+    sector: separations
+    prompt: "Check the metastable zone and supersaturation for this crystallization"
+    skills: [crystallization]
+  - domain: che
+    sector: separations
+    prompt: "Plot the crystal size distribution and confirm the MSMPR slope"
+    skills: [crystallization]
+  - domain: che
+    sector: separations
+    prompt: "Is this seeding policy enough to control the population balance?"
+    skills: [crystallization]
+  - domain: che
+    sector: separations
+    prompt: "Check the salt rejection and water recovery for this reverse osmosis array"
+    skills: [membrane_separation]
+  - domain: che
+    sector: separations
+    prompt: "Is the permeate flux right? Check concentration polarization"
+    skills: [membrane_separation]
+  - domain: che
+    sector: process_control
+    prompt: "Tune this loop and check the FOPDT fit and dead time"
+    skills: [loop_tuning]
+  - domain: che
+    sector: process_control
+    prompt: "Diagnose valve stiction before the step test and re-tune the loop"
+    skills: [loop_tuning]
+  - domain: che
+    sector: process_control
+    prompt: "Is this plantwide control structure right? Check the dead time"
+    skills: [loop_tuning]
+  - domain: che
+    sector: process_safety
+    prompt: "Run a HAZOP and check which safeguards are independent protection layers"
+    skills: [hazop_lopa]
+  - domain: che
+    sector: process_safety
+    prompt: "Verify the LOPA arithmetic and the probability of failure on demand"
+    skills: [hazop_lopa]
+  - domain: che
+    sector: process_safety
+    prompt: "Verify the SIL verification for this safety instrumented function"
+    skills: [hazop_lopa]
+  - domain: che
+    sector: process_safety
+    prompt: "Size the relief valve for two-phase relief and check the flare header back pressure"
+    skills: [relief_sizing]
+  - domain: che
+    sector: process_safety
+    prompt: "Is this PSV sizing right for a rupture disc case?"
+    skills: [relief_sizing]
+  - domain: che
+    sector: process_safety
+    prompt: "Check the allowable overpressure and back pressure for this relief valve"
+    skills: [relief_sizing]
+  - domain: che
+    sector: materials_corrosion
+    prompt: "Check the corrosion rate and pitting risk in sour service"
+    skills: [corrosion_materials]
+  - domain: che
+    sector: materials_corrosion
+    prompt: "Read the Pourbaix diagram to confirm the passive film and cathodic protection potential"
+    skills: [corrosion_materials]
+  - domain: che
+    sector: materials_corrosion
+    prompt: "Does NACE MR0175 cover this chloride SCC case?"
+    skills: [corrosion_materials]
+  - domain: che
+    sector: polymers
+    prompt: "Correct this rheology data and check the master curve shift factors"
+    skills: [polymer_rheology]
+  - domain: che
+    sector: polymers
+    prompt: "Is the die swell consistent with the melt viscosity and wall slip?"
+    skills: [polymer_rheology]
+  - domain: che
+    sector: electrochemistry
+    prompt: "Check the Tafel slope after iR correction and the Faraday efficiency"
+    skills: [electrode_kinetics]
+  - domain: che
+    sector: electrochemistry
+    prompt: "Is this exchange current density from a rotating disk electrode valid?"
+    skills: [electrode_kinetics]
+  - domain: che
+    sector: bioprocess
+    prompt: "Close the yield coefficient balance for this fermentation and check the oxygen uptake rate"
+    skills: [fermentation]
+  - domain: che
+    sector: bioprocess
+    prompt: "Is this chemostat steady state right? Check the flux balance analysis"
+    skills: [fermentation]
+  - domain: che
+    sector: bioprocess
+    prompt: "Check the genome-scale model prediction for this cell culture"
+    skills: [fermentation]
+  - domain: che
+    sector: sustainability
+    prompt: "Check the system boundary and co-product allocation in this life cycle inventory"
+    skills: [lca_accounting]
+  - domain: che
+    sector: sustainability
+    prompt: "Is this carbon footprint using GWP100 from ecoinvent?"
+    skills: [lca_accounting]
+  - domain: che
+    sector: sustainability
+    prompt: "Check this biogenic carbon treatment and the ISO 14044 boundary"
+    skills: [lca_accounting]
+  - domain: che
+    sector: sustainability
+    prompt: "Check the sludge age and nitrification for this activated sludge plant"
+    skills: [wastewater_treatment]
+  - domain: che
+    sector: sustainability
+    prompt: "Close the chemical oxygen demand balance and check the brine from reverse osmosis"
+    skills: [wastewater_treatment]
+  - domain: che
+    sector: sustainability
+    prompt: "Check denitrification and aeration demand for this wastewater train"
+    skills: [wastewater_treatment]
+  - domain: che
+    sector: particle_technology
+    prompt: "Check the hopper outlet with a Jenike shear cell result"
+    skills: [solids_handling]
+  - domain: che
+    sector: particle_technology
+    prompt: "Is the silo discharge rate limited by cohesion or particle segregation?"
+    skills: [solids_handling]
+  - domain: che
+    sector: experimentation
+    prompt: "Design this experiment with a response surface and check lack-of-fit"
+    skills: [pilot_doe]
+  - domain: che
+    sector: experimentation
+    prompt: "Is this fractional factorial confounded? Check the ANOVA and limit of detection"
+    skills: [pilot_doe]

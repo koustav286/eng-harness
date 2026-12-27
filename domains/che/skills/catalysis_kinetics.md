@@ -1,0 +1,4 @@
+1. Record the catalyst formulation, loading and dispersion, the feed, the temperature and pressure, the space velocity, and whether the measurement is differential.
+2. Establish that the rate is intrinsic before fitting anything: compute a Weisz-Prater criterion for internal diffusion and a Mears criterion for external gradients, and say whether each passes. An apparent activation energy near half the true value is the usual symptom of a diffusion-disguised rate.
+3. Test for artefacts. A Madon-Boudart or Koros-Nowak test requires the rate to rise in proportion to active-site loading, and the site count must come from chemisorption rather than assumption. Confirm the forward and reverse rate constants reproduce the independently computed equilibrium constant.
+4. Report turnover frequency with the site count it uses, and orders with the conditions they were measured at. Retain the raw conversion and selectivity, the site titration, and the criterion calculations.

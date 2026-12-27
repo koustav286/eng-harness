@@ -1,0 +1,4 @@
+1. Record the organism, the medium, the mode (batch, fed-batch, or continuous), the dilution rate, and the biomass as dry cell weight rather than an optical density with no calibration.
+2. Close the elemental and degree-of-reduction balances on the stoichiometry. A yield coefficient that cannot be balanced against the substrate consumed and the products formed is a bookkeeping error, not a discovery.
+3. Do not assume oxygen transfer scales. Report the volumetric mass-transfer coefficient with its measurement method, verify the measured oxygen uptake rate is below the transfer capability, and state the scale it was measured at. Keep specific productivity distinct from volumetric.
+4. Retain the dry-cell-weight calibration, the off-gas and dissolved-oxygen data, the balance closure, and the mass-transfer measurement.
