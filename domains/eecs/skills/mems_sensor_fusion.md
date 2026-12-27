@@ -1,0 +1,4 @@
+1. Record the sensor part numbers, ranges, noise densities and units, sample rates, time synchronization, and the frame convention for each sensor.
+2. Characterize noise from static raw logs with Allan deviation, not standard deviation, and read bias instability, random walk, and rate noise at their stated averaging times. Convert units explicitly; a factor of 60 between per-hour and per-second figures is the usual error.
+3. Check estimator consistency, not smoothness: compute NEES or the normalized residual chi-square on held-out motion and confirm it falls inside the confidence bounds. Verify every state is observable in the given trajectory before trusting the estimate.
+4. Retain raw logs with timestamps and frame definitions, Allan deviation plots, calibration, filter settings, and the consistency test results.

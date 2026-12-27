@@ -29,6 +29,9 @@ class SkillSpec(BaseModel):
     triggers: list[Trigger] = Field(min_length=1)
     #: Optional file in ``schemas/`` that fixes the output format.
     output_schema: SchemaFile | None = None
+    #: Practice area this workflow belongs to, so benchmarks can report per sector.
+    #: Free of routing meaning: it never affects which skill is selected.
+    sector: Identifier | None = None
 
 
 class Manifest(BaseModel):

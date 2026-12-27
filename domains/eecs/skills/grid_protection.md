@@ -1,0 +1,4 @@
+1. Record the study case, voltage level, grounding, conductor and transformer data, source strength, and the standard and edition applied, such as IEC 60909. State which faults are bolted and which carry impedance.
+2. Compute fault current from source and transformer impedance, never from pre-fault load current. Apply the voltage factor c, the X/R decrement for breaker duty, and DC offset. Build time-current curves from the published device settings.
+3. Check every coordination pair for its margin, and verify that calculated pickup and trip times fall inside the declared interval. Reproduce at least one case against a staged-fault or secondary-injection record before calling the settings validated.
+4. Retain the case file, the fault table, the time-current plots, the device and firmware versions, and the incident-energy calculation. Distinguish a calculated study from a tested installation.

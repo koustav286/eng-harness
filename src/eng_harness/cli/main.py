@@ -160,18 +160,33 @@ def _read_context(path: Path) -> str:
 
 
 @app.command("list")
-def list_domains(config_path: ConfigOption = None) -> None:
+def list_domains(
+    config_path: ConfigOption = None,
+    sector: Annotated[
+        str | None, typer.Option(help="Only show skills tagged with this sector.")
+    ] = None,
+) -> None:
     """Show installed domains and skills with their token footprints."""
     counter = TokenCounter()
+    shown = 0
     for domain in _registry(load_config(config_path)):
         manifest = domain.manifest
         sizes = footprint(domain, counter)
+        specs = [s for s in manifest.skills if sector is None or s.sector == sector]
+        if not specs:
+            continue
+        shown += len(specs)
         typer.echo(f"{manifest.id}  {manifest.name}  (budget {manifest.token_budget})")
         typer.echo(f"  {'primitives':<26}{sizes.primitives:>5}")
-        for spec in manifest.skills:
+        # The sector column only appears for domains that tag their workflows.
+        tagged = any(s.sector for s in manifest.skills)
+        for spec in specs:
             schema = sizes.schemas[spec.output_schema] if spec.output_schema else 0
             size = f"{sizes.skills[spec.name]:>5} +{schema:>3} schema"
-            typer.echo(f"  {spec.name:<26}{size}  {spec.description}")
+            tag = f"{spec.sector or '-':<18}" if tagged else ""
+            typer.echo(f"  {spec.name:<26}{size}  {tag}{spec.description}")
+    if sector is not None and shown == 0:
+        raise ConfigError(f"no skill is tagged with sector '{sector}'")
     kind = f"exact {ENCODING} counts" if counter.exact else "ESTIMATES (tokenizer unavailable)"
     _note(f"\n[tokens: {kind}]")
 

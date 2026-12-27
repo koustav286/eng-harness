@@ -1,0 +1,4 @@
+1. Record the frequency range, reference impedance, substrate and metal properties, ground-plane size, feed and balun, and the far-field convention including the theta/phi origin and dBi versus dBd.
+2. Use a solver suited to the structure and confirm mesh or basis convergence before reporting any pattern. Report gain in dBi, directivity separately from efficiency, and include conductor and dielectric loss.
+3. Check energy conservation: integrate the far field over the full sphere so radiated power equals accepted power times one minus the reflected fraction, and compare against the analytic dipole or array-factor result for the same geometry. Confirm the S-parameters are passive and reciprocal.
+4. Retain the model, mesh settings, solver version, raw touchstone files, pattern cuts, and the efficiency budget. Distinguish simulated from measured patterns.

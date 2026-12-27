@@ -1,0 +1,4 @@
+1. Record the applicable standard and edition, the class or limit line, the frequency range, the detector (peak, quasi-peak, average), the measurement distance, and the operating mode of the equipment under test.
+2. Compare like with like: never a peak reading against a quasi-peak limit, nor a 3 m measurement against a 10 m limit. Apply antenna factor, cable loss, LISN divider, and preamp gain explicitly, with their calibration dates.
+3. Confirm the ambient and noise floor sit well below the limit before trusting a margin. Reproduce any near-limit result with a second detector and orientation, then correlate against an accredited laboratory on the same sample.
+4. Retain the setup photograph, transducer calibration certificates, raw sweep traces, and test-report references. An in-house scan is screening evidence, not a compliance certificate.

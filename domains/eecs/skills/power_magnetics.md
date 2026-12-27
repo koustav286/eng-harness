@@ -1,0 +1,4 @@
+1. Record core material and grade, geometry, turns, gap, winding arrangement, switching frequency, peak and ripple flux density, DC bias, and ambient temperature. State whether the inductance is small-signal or large-signal.
+2. Derive the design from the required volt-seconds and the saturation limit before choosing a part. Keep core loss, copper loss, fringing, and proximity effect separate. Read permeability and loss at the operating frequency, flux, and temperature, never at the catalogue's single-point condition.
+3. Check saturation against DC bias plus ripple, not average current. Compare predicted inductance and loss with a wound sample: an impedance sweep under bias for inductance, a B-H loop or calorimetric measurement for loss. A published curve is a claim until it is measured.
+4. Retain the material datasheet revision, the design sheet, the measured L(I,f) and loss table, and the winding schedule. Mark untested magnetics as proposed.

@@ -1,0 +1,4 @@
+1. Record the cell datasheet revision, chemistry, format, series and parallel count, busbar resistance, thermal path, and the test conditions behind every parameter used. State the state-of-charge definition.
+2. Model at the level the question needs: an equivalent circuit for terminal behaviour, a degradation model for ageing. Keep cell-to-cell spread explicit; never apply a single-cell fit to a pack without interconnect and spread terms.
+3. Fit ageing only inside the window where data exists. Extrapolating a thermal or power-law fit beyond the tested temperature and C-rate is a prediction and must be labelled one. Compare capacity fade and DCIR against an independent reference performance test at the stated checkpoints.
+4. Retain the cycler log, the parameter set with units, fit residuals, and the checkpoint results. Report coulombic-efficiency drift and any cell outside the spread.

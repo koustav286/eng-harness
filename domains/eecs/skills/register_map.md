@@ -1,0 +1,4 @@
+1. Record the register source of truth and its revision, the address map, and every access type: read-write, read-only, write-one-to-clear, self-clearing, and any read side effect.
+2. Generate headers and register models from the source; never hand-edit generated output. State reset values and their reset domain, and mark reserved bits explicitly instead of leaving them undefined.
+3. Write and read every field both in RTL simulation and from the driver, and compare both against a specification table decoded by a third independent parser. Confirm that write-one-to-clear and self-clearing fields behave as declared and that documentation matches the register transfer behaviour.
+4. Retain the register description file, generated artefacts with their hashes, per-field test results, and any documented deviation between specification and implementation.

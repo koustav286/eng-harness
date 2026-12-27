@@ -1,0 +1,4 @@
+1. Record the device and firmware revision, measurement setup and probe position, sampling rate, number of traces, and the fixed-versus-random input design.
+2. Align traces before analysing them and state the alignment method. Keep first-order and higher-order leakage tests separate, and say whether the countermeasure is masking, hiding, or both.
+3. Recompute the leakage statistic outside the vendor toolchain: a fixed-versus-random t-test with a stated threshold, plus a key-recovery attack written independently of the measurement software. One non-significant test is not proof of constant-time behaviour; report the confidence interval and the trace count the claimed margin needs.
+4. Retain raw traces, the alignment and pre-processing script, t-test and attack results, device and firmware identifiers, and the threshold used.

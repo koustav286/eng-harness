@@ -1,0 +1,4 @@
+1. Record the tool and version, target device, clock target, interface protocol, data types and widths, and the revision of the software reference model.
+2. State every pragma explicitly: pipeline, unroll, array partition, dataflow. Predict initiation interval and latency from the loop structure and the memory ports available, then compare with the tool report. A reported interval is a claim until the schedule is inspected.
+3. Co-simulate the generated RTL against the C or C++ golden model, bit-exact, over randomized boundary vectors including reset and back-pressure. Count achieved interval and latency from the waveform, and read DSP, LUT, and block-RAM use from the implementation report instead of assuming it.
+4. Retain the source, pragmas, tool version, co-simulation logs, resource and timing reports, and any mismatching vector. Label an untested co-simulation as planned.

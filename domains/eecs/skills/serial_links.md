@@ -1,0 +1,4 @@
+1. Record the data rate, encoding, channel length and stack-up, reference impedance, BER target, and the equalization assumed at both ends.
+2. Check the channel data before simulating it: causality by Kramers-Kronig, passivity (largest singular value of S at or below one), and reciprocity. De-embed the fixtures and state the reference plane; a non-causal or non-passive channel invalidates the eye.
+3. Derive the impulse response and compute eye height, eye width, and jitter analytically, then compare with the statistical simulation at the same BER. Quote eye metrics only with the BER, the reference plane, and the number of unit intervals simulated.
+4. Retain the raw touchstone files, the de-embedding, passivity and causality checks, the impulse response, and the bathtub curve with its confidence interval.

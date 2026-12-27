@@ -1,0 +1,4 @@
+1. Record the device and refrigerator configuration, qubit and resonator parameters, wiring attenuation and gain chain, pulse schedule, and calibration timestamp.
+2. Separate relaxation from dephasing when quoting coherence times, and state the fit model and averaging window. Report gate errors from randomized benchmarking only with the state-preparation-and-measurement bound, or remove it with interleaved benchmarking or gauge-invariant gate-set tomography.
+3. Compare measured error rates against the coherence budget predicted by the design: T1, T2, readout fidelity, and participation ratios. Re-derive drive amplitudes without folding in refrigerator attenuation. A single fit or run is not a device characterization.
+4. Retain the experiment notebook, raw heterodyne traces, calibration parameters with timestamps, fit code, and tomography or benchmarking results.

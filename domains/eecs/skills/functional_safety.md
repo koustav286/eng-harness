@@ -1,0 +1,4 @@
+1. Record the applicable standard and edition, the assigned integrity level and how it was derived, the item boundary, and the safety goals with their safe states.
+2. Treat every quantitative metric as derived, not quoted: SPFM, LFM, PMHF, FIT, and diagnostic coverage come from a fault list and a mission profile. State the failure-mode source and the evidence for each safety mechanism's diagnostic coverage.
+3. Measure rather than assert: run a fault-injection campaign and compare achieved diagnostic coverage against the FMEDA claim, and recompute structural coverage such as MC/DC from object code or an instruction trace, not from source. Confirm freedom from interference between mixed-criticality partitions.
+4. Retain the safety plan, the FMEDA with its assumptions, fault-injection results, coverage evidence, and tool qualification records.

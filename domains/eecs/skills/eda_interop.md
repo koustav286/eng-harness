@@ -1,0 +1,4 @@
+1. Record the format and its version, any extension records, the units and scale factors, and the tool and version that wrote the file. Confirm whether hierarchy is preserved.
+2. Read the file with a parser written for the task, never with a text editor. Do not assume the format is self-describing: carry units explicitly and keep floating-point precision through the rewrite.
+3. Round-trip the data and compare canonical semantic digests rather than bytes: area per layer for layout, net capacitance sums for parasitics, transition counts and timestamps for waveforms, component count for interchange formats. Preserve hierarchy and extension records, and cross-check with an independent reader.
+4. Retain the original and rewritten files, the digest comparison, reader versions, and the list of records that could not be represented.

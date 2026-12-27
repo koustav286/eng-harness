@@ -1,0 +1,4 @@
+1. Record the power map with steady and pulsed loads, the thermal path and interface materials with their resistances, the boundary condition (airflow, cold plate, ambient), and the mission profile.
+2. Use transient thermal impedance for pulsed loads; a steady-state junction-to-case resistance alone understates peak temperature. Include interface and contact resistance, spreading, and the actual airflow direction.
+3. Compare predicted junction temperature with a thermal test die, thermocouple, or calibrated camera at the same boundary condition. Derive life only from accelerated-test failures fitted to a distribution, and report the confidence bounds.
+4. Keep FIT rate, MTBF, and failure fraction distinct and state which was computed. Retain the power map, boundary conditions, solver version, measured profiles, and the HTOL or HAST data behind any life claim.

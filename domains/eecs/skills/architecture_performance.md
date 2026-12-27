@@ -1,0 +1,4 @@
+1. Record the simulator and version, core and cache configuration, memory timing model, workload and input set, warmup policy, and the region of interest.
+2. Justify the metric before quoting it: IPC only within one configuration, speedup only against a stated baseline. Say whether a number is simulated, analytic, or measured on silicon, and never mix them in one table.
+3. Bracket the simulated result between an analytic bound and a hardware measurement: bytes moved over peak bandwidth, issue width times frequency, and the same kernel timed on real counters. A modeled number outside that bracket is a configuration error, not a finding.
+4. Retain the configuration files, checkpoint or SimPoint selection, warmup and measurement windows, and counter output. Publish IPC and speedup with their configuration, never alone.

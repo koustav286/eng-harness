@@ -5,4 +5,4 @@
 - Ideal op-amp v+=v- needs negative feedback and linear operation.
 - Right-handed frames; T_ab maps b to a. State quaternion order; wrap angle errors.
 - Digital control: Ts, discretization, compute delay, ZOH delay (~Ts/2). Embedded: clock, word length, WCET. RM sufficient bound n(2^(1/n)-1). O(): define n; default worst case.
-- Tool work: distinguish plans from verified runs; confirm access, authorization, and device limits.
+- Tool work: plans vs verified runs; confirm access, authorization, device limits. Recompute from raw output: a tool's report is a claim, not evidence.

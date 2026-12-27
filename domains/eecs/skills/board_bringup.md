@@ -1,0 +1,4 @@
+1. Record the board revision, assembly variant, rail sequence with its timing, reset and clock tree, and the debug interface pinout.
+2. Verify in a fixed order: no shorts on each rail, then rail levels and sequencing against the schematic, then reset deassertion and clock presence, then the JTAG or SWD chain, then firmware. The firmware's own initialization message is not evidence that a rail or clock is correct.
+3. Observe physically and independently: an IEEE 1149.1 boundary-scan sample of each pin, and a logic-analyser capture of the rail, reset, and clock order with timestamps. Confirm that pin mux and strap settings match the schematic, not the datasheet default.
+4. Retain the bring-up checklist with measured values, boundary-scan and analyser captures, the firmware revision, and every deviation from the schematic.

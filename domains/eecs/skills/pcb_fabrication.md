@@ -1,0 +1,4 @@
+1. Record the fabrication class and standard, such as IPC-6012 and IPC-A-600, the layer count, material and Tg, surface finish, and the assembly standard, such as IPC-A-610 class.
+2. Check manufacturing limits against the chosen fabricator's published capability, not a generic rule: minimum trace and space, annular ring, aspect ratio, via fill and tenting, solder mask dam, and panel utilization. Separate fabrication checks from assembly checks; a clean DFM report does not cover assembly.
+3. Verify the data package against the netlist: flying-probe or bare-board continuity, and microsection coupons to the class limits for plating and annular ring. Confirm the drill and data revision match the released schematic.
+4. Retain the fabrication drawing, DFM report, first-article inspection record, and microsection images. An unreviewed fabrication note is a proposal.

@@ -2,152 +2,423 @@ id: eecs
 name: Electrical Engineering & Computer Science
 description: Circuits, power systems, digital design, signals, control, embedded systems, robotics, algorithms, quantum simulation, and MCP workflows.
 triggers:
-  - circuit
-  - amplifier
-  - op amp
-  - transistor
-  - mosfet
-  - filter
-  - transfer function
-  - control system
-  - controller
-  - control law
-  - feedback
-  - closed loop
-  - pid
-  - lqr
-  - mpc
-  - kalman
-  - lyapunov
-  - stability
-  - state space
-  - signal
-  - fourier
-  - fft
-  - sampling rate
-  - embedded
-  - firmware
-  - microcontroller
-  - real time
-  - rtos
-  - robot
-  - ros
-  - slam
-  - path planning
-  - algorithm
-  - time complexity
-  - voltage
-  - converter
-  - spice
-  - ngspice
-  - ltspice
-  - netlist
-  - power electronics
-  - plecs
-  - power flow
-  - opendss
-  - pypsa
-  - powerfactory
-  - pscad
-  - matpower
-  - pvsyst
-  - battery modeling
-  - verilog
-  - systemverilog
-  - rtl
-  - cocotb
-  - symbiyosys
-  - formal verification
-  - testbench
-  - fpga
-  - vivado
-  - asic
-  - yosys
-  - openroad
-  - timing closure
-  - place and route
-  - pcb
-  - kicad
-  - altium
-  - signal integrity
-  - emc
-  - openems
-  - gerber
-  - s parameters
-  - scikit-rf
-  - digital signal processing
-  - gnu radio
-  - sdr
-  - iq samples
-  - faust
-  - simulink
-  - system identification
-  - model predictive control
-  - control simulation
-  - hardware in the loop
-  - hil
-  - instrument control
-  - pyvisa
-  - serial log
-  - scada
-  - quantum circuit
-  - quantum simulation
-  - qiskit
-  - mcp
-  - model context protocol
-  - pretooluse
-  - posttooluse
+  - "circuit"
+  - "amplifier"
+  - "op amp"
+  - "transistor"
+  - "mosfet"
+  - "filter"
+  - "transfer function"
+  - "control system"
+  - "controller"
+  - "control law"
+  - "feedback"
+  - "closed loop"
+  - "pid"
+  - "lqr"
+  - "mpc"
+  - "kalman"
+  - "lyapunov"
+  - "stability"
+  - "state space"
+  - "signal"
+  - "fourier"
+  - "fft"
+  - "sampling rate"
+  - "embedded"
+  - "firmware"
+  - "microcontroller"
+  - "real time"
+  - "rtos"
+  - "robot"
+  - "ros"
+  - "slam"
+  - "path planning"
+  - "algorithm"
+  - "time complexity"
+  - "voltage"
+  - "converter"
+  - "spice"
+  - "ngspice"
+  - "ltspice"
+  - "netlist"
+  - "power electronics"
+  - "plecs"
+  - "power flow"
+  - "opendss"
+  - "pypsa"
+  - "powerfactory"
+  - "pscad"
+  - "matpower"
+  - "pvsyst"
+  - "battery modeling"
+  - "verilog"
+  - "systemverilog"
+  - "rtl"
+  - "cocotb"
+  - "symbiyosys"
+  - "formal verification"
+  - "testbench"
+  - "fpga"
+  - "vivado"
+  - "asic"
+  - "yosys"
+  - "openroad"
+  - "timing closure"
+  - "place and route"
+  - "pcb"
+  - "kicad"
+  - "altium"
+  - "signal integrity"
+  - "emc"
+  - "openems"
+  - "gerber"
+  - "s parameters"
+  - "scikit-rf"
+  - "digital signal processing"
+  - "gnu radio"
+  - "sdr"
+  - "iq samples"
+  - "faust"
+  - "simulink"
+  - "system identification"
+  - "model predictive control"
+  - "control simulation"
+  - "hardware in the loop"
+  - "hil"
+  - "instrument control"
+  - "pyvisa"
+  - "serial log"
+  - "scada"
+  - "quantum circuit"
+  - "quantum simulation"
+  - "qiskit"
+  - "mcp"
+  - "model context protocol"
+  - "pretooluse"
+  - "posttooluse"
+  - "core loss"
+  - "bh loop"
+  - "winding window"
+  - "saturation flux"
+  - "leakage inductance"
+  - "relay coordination"
+  - "fault current"
+  - "arc flash"
+  - "iec 60909"
+  - "tcc curve"
+  - "state of charge"
+  - "coulomb counting"
+  - "cell balancing"
+  - "c-rate"
+  - "capacity fade"
+  - "pdn"
+  - "decap"
+  - "target impedance"
+  - "plane resonance"
+  - "tcad"
+  - "pdk"
+  - "process corner"
+  - "wafer e-test"
+  - "open_pdks"
+  - "junction temperature"
+  - "thermal resistance"
+  - "derating"
+  - "htol"
+  - "mtbf"
+  - "fit rate"
+  - "radiated emissions"
+  - "conducted emissions"
+  - "lisn"
+  - "cispr"
+  - "quasi-peak"
+  - "antenna factor"
+  - "dfm"
+  - "annular ring"
+  - "panelization"
+  - "microsection"
+  - "flying probe"
+  - "hls"
+  - "pragma"
+  - "initiation interval"
+  - "array partition"
+  - "hls4ml"
+  - "gem5"
+  - "champsim"
+  - "ipc"
+  - "microarchitecture"
+  - "cache hierarchy"
+  - "dram timing"
+  - "roofline"
+  - "simpoint"
+  - "atpg"
+  - "stuck-at"
+  - "transition delay"
+  - "scan insertion"
+  - "dft"
+  - "mbist"
+  - "lbist"
+  - "fault simulation"
+  - "systemrdl"
+  - "peakrdl"
+  - "register map"
+  - "w1c"
+  - "ip-xact"
+  - "svd"
+  - "gdsii"
+  - "oasis"
+  - "spef"
+  - "vcd"
+  - "ipc-2581"
+  - "openaccess"
+  - "parasitic extraction"
+  - "iso 26262"
+  - "asil"
+  - "iec 61508"
+  - "do-178c"
+  - "mc/dc"
+  - "fmeda"
+  - "safety goal"
+  - "pmhf"
+  - "side-channel"
+  - "tvla"
+  - "t-test"
+  - "trace alignment"
+  - "key recovery"
+  - "leakage assessment"
+  - "fault injection"
+  - "crowbar"
+  - "clock glitch"
+  - "em pulse"
+  - "laser injection"
+  - "picoemp"
+  - "antenna"
+  - "patch antenna"
+  - "radiation pattern"
+  - "directivity"
+  - "balun"
+  - "vswr"
+  - "eye diagram"
+  - "jitter"
+  - "ibis-ami"
+  - "crosstalk"
+  - "insertion loss"
+  - "bathtub curve"
+  - "de-embedding"
+  - "constellation"
+  - "evm"
+  - "ldpc"
+  - "polar codes"
+  - "ofdm"
+  - "equalizer"
+  - "pulse shaping"
+  - "channel coding"
+  - "photonics"
+  - "silicon photonics"
+  - "ring resonator"
+  - "mach-zehnder"
+  - "fdtd"
+  - "wdm"
+  - "mode solver"
+  - "coupling loss"
+  - "mems"
+  - "imu"
+  - "allan deviation"
+  - "bias instability"
+  - "dead reckoning"
+  - "magnetometer"
+  - "bring-up"
+  - "boundary scan"
+  - "bsdl"
+  - "jtag"
+  - "logic analyzer"
+  - "power sequencing"
+  - "pin mux"
+  - "qubit"
+  - "transmon"
+  - "randomized benchmarking"
+  - "coherence time"
+  - "readout fidelity"
+  - "dilution refrigerator"
 token_budget: 900
 dependencies: []
 skills:
   - name: derivation_check
-    description: Verify a derivation or stability claim step by step.
+    description: "Verify a derivation or stability claim step by step."
     triggers: [verify, check, prove, proof, derive, derivation, show that, stability, stable]
+    sector: methods
     output_schema: check_table.md
   - name: paper_to_code
-    description: Turn a paper's algorithm into tested code.
+    description: "Turn a paper's algorithm into tested code."
     triggers: [implement, implementation, code, reproduce, paper to code, pseudocode, python, c++]
+    sector: methods
     output_schema: code_plan.md
   - name: experiment_design
-    description: Plan a benchmark or hardware experiment.
+    description: "Plan a benchmark or hardware experiment."
     triggers: [experiment, benchmark, evaluate, ablation, test plan, measure, trial]
+    sector: methods
   - name: circuit_simulation
-    description: Plan and verify SPICE, converter, and power electronics simulations.
+    description: "Plan and verify SPICE, converter, and power electronics simulations."
     triggers: [spice, ngspice, ltspice, netlist, power electronics, plecs]
+    sector: power_energy
     output_schema: verification_report.md
   - name: power_systems
-    description: Set up and validate grid, renewable, and storage models.
+    description: "Set up and validate grid, renewable, and storage models."
     triggers: [power flow, opendss, pypsa, powerfactory, pscad, matpower, pvsyst, battery modeling]
+    sector: power_energy
     output_schema: verification_report.md
   - name: rtl_verification
-    description: Review RTL and plan lint, simulation, and formal checks.
+    description: "Review RTL and plan lint, simulation, and formal checks."
     triggers: [rtl, verilog, systemverilog, cocotb, symbiyosys, formal verification, testbench]
+    sector: digital_silicon
     output_schema: verification_report.md
   - name: digital_implementation
-    description: Plan FPGA and ASIC implementation and review synthesis and timing reports.
-    triggers: [fpga, asic, yosys, vivado, openroad, timing closure, place and route]
+    description: "Plan FPGA and ASIC implementation and review synthesis and timing reports."
+    triggers: [fpga, asic, yosys, openroad, timing closure, place and route]
+    sector: digital_silicon
     output_schema: verification_report.md
   - name: pcb_review
-    description: Review PCB layout, manufacturability, signal integrity, and EMC evidence.
+    description: "Review PCB layout, manufacturability, signal integrity, and EMC evidence."
     triggers: [pcb, kicad, altium, signal integrity, emc, openems, stack up, gerber]
+    sector: silicon_process
     output_schema: verification_report.md
   - name: signal_analysis
-    description: Analyze sampled RF and DSP data and validate offline SDR flowgraphs.
+    description: "Analyze sampled RF and DSP data and validate offline SDR flowgraphs."
     triggers: [s parameters, scikit-rf, digital signal processing, gnu radio, sdr, iq samples, faust]
+    sector: rf_photonics
     output_schema: verification_report.md
   - name: control_modeling
-    description: Identify and validate plant models and evaluate controllers in simulation.
+    description: "Identify and validate plant models and evaluate controllers in simulation."
     triggers: [simulink, system identification, model predictive control, mpc, control simulation]
+    sector: control_robotics
     output_schema: verification_report.md
   - name: embedded_validation
-    description: Plan firmware, HIL, instrument, and telemetry validation.
+    description: "Plan firmware, HIL, instrument, and telemetry validation."
     triggers: [firmware flashing, firmware build, embedded validation, hardware in the loop, hil, instrument control, pyvisa, serial log, scada]
+    sector: sensing_edge
     output_schema: verification_report.md
   - name: quantum_simulation
-    description: Validate quantum circuits using ideal and noisy simulators.
+    description: "Validate quantum circuits using ideal and noisy simulators."
     triggers: [quantum circuit, quantum simulation, qiskit]
+    sector: quantum
     output_schema: verification_report.md
   - name: mcp_workflow_review
-    description: Design and review tool boundaries, lifecycle hooks, and evidence for EECS MCP workflows.
+    description: "Design and review tool boundaries, lifecycle hooks, and evidence for EECS MCP workflows."
     triggers: [mcp, model context protocol, pretooluse, posttooluse, tool hook, safety interlock, elicitation]
+    sector: agent_tooling
     output_schema: hook_plan.md
+  - name: power_magnetics
+    description: "Design and verify magnetic components and electric machines against measured data."
+    triggers: [core loss, bh loop, winding window, saturation flux, leakage inductance, lcr bias sweep, proximity loss, magnetizing inductance]
+    sector: power_energy
+    output_schema: verification_report.md
+  - name: grid_protection
+    description: "Check protection coordination, fault current, and arc-flash studies."
+    triggers: [relay coordination, fault current, arc flash, iec 60909, tcc curve, breaker duty, symmetrical components]
+    sector: power_energy
+    output_schema: verification_report.md
+  - name: battery_management
+    description: "Validate battery pack models, state estimation, and ageing claims."
+    triggers: [state of charge, coulomb counting, cell balancing, c-rate, capacity fade, reference performance test, bms, cell spread]
+    sector: power_energy
+    output_schema: verification_report.md
+  - name: power_integrity
+    description: "Verify power delivery network impedance from DC to the decoupling band."
+    triggers: [pdn, decap, target impedance, plane resonance, anti-resonance, mounting inductance, power integrity]
+    sector: power_energy
+    output_schema: verification_report.md
+  - name: device_pdk
+    description: "Check device and PDK results against measured silicon and foundry data."
+    triggers: [tcad, doping profile, process corner, pdk, wafer e-test, drawn gate length, open_pdks, corner skew]
+    sector: silicon_process
+    output_schema: verification_report.md
+  - name: thermal_reliability
+    description: "Audit thermal design and reliability life predictions."
+    triggers: [junction temperature, thermal resistance, derating, htol, fit rate, mtbf, thermal via]
+    sector: silicon_process
+    output_schema: verification_report.md
+  - name: emi_compliance
+    description: "Plan and audit EMI and EMC pre-compliance measurements."
+    triggers: [radiated emissions, conducted emissions, lisn, cispr, quasi-peak, antenna factor, pre-compliance, anechoic chamber]
+    sector: silicon_process
+    output_schema: verification_report.md
+  - name: pcb_fabrication
+    description: "Review fabrication and assembly data packages against process capability."
+    triggers: [dfm, annular ring, panelization, ipc-a-600, microsection, flying probe, solder mask, assembly npi]
+    sector: silicon_process
+    output_schema: verification_report.md
+  - name: hls_accelerators
+    description: "Verify high-level synthesis results against the software reference model."
+    triggers: [hls, pragma, initiation interval, array partition, c-to-gates, bambu, hls4ml, dataflow pragma]
+    sector: digital_silicon
+    output_schema: verification_report.md
+  - name: architecture_performance
+    description: "Audit microarchitecture and performance claims from simulation."
+    triggers: [gem5, ipc, microarchitecture, cache hierarchy, dram timing, roofline, simpoint, champsim]
+    sector: digital_silicon
+    output_schema: verification_report.md
+  - name: design_for_test
+    description: "Plan ATPG, scan, and built-in self-test and verify coverage claims."
+    triggers: [atpg, stuck-at, transition delay, scan insertion, dft, mbist, lbist, fault simulation]
+    sector: digital_silicon
+    output_schema: verification_report.md
+  - name: register_map
+    description: "Keep register descriptions, generated headers, and RTL behaviour consistent."
+    triggers: [systemrdl, peakrdl, register map, csr, w1c, reset value, ip-xact, ral model]
+    sector: digital_silicon
+    output_schema: verification_report.md
+  - name: eda_interop
+    description: "Check EDA data exchange and file-format round trips without silent loss."
+    triggers: [gdsii, oasis, spef, vcd, ipc-2581, openaccess, round-trip, parasitic extraction, gtkwave]
+    sector: digital_silicon
+    output_schema: verification_report.md
+  - name: functional_safety
+    description: "Derive and audit functional-safety metrics instead of quoting them."
+    triggers: [iso 26262, asil, iec 61508, do-178c, dal, mc/dc, fmeda, safety goal, pmhf]
+    sector: safety_security
+    output_schema: verification_report.md
+  - name: side_channel_analysis
+    description: "Assess side-channel leakage with reproducible statistics and attacks."
+    triggers: [side-channel, tvla, t-test, trace alignment, masking, key recovery, power traces, chipwhisperer, leakage assessment]
+    sector: safety_security
+    output_schema: verification_report.md
+  - name: fault_injection
+    description: "Plan and report fault-injection and glitching campaigns with control arms."
+    triggers: [fault injection, crowbar, clock glitch, em pulse, laser injection, picoemp, instruction skip]
+    sector: safety_security
+    output_schema: verification_report.md
+  - name: rf_antenna
+    description: "Verify antenna and RF designs against energy conservation and analytic results."
+    triggers: [antenna, directivity, radiation pattern, touchstone, balun, patch antenna, method of moments, vswr, far-field]
+    sector: rf_photonics
+    output_schema: verification_report.md
+  - name: serial_links
+    description: "Check high-speed link channels, S-parameters, and eye metrics."
+    triggers: [eye diagram, jitter, ibis-ami, crosstalk, insertion loss, bathtub curve, kramers-kronig, passivity, de-embedding]
+    sector: rf_photonics
+    output_schema: verification_report.md
+  - name: comms_dsp
+    description: "Validate link-level DSP and communication performance claims."
+    triggers: [constellation, evm, ldpc, polar codes, ofdm, equalizer, pulse shaping, timing recovery, channel coding, rayleigh fading]
+    sector: rf_photonics
+    output_schema: verification_report.md
+  - name: photonics
+    description: "Verify photonic component and circuit models against conservation laws."
+    triggers: [photonics, ring resonator, mach-zehnder, fdtd, wdm, mode solver, coupling loss, fabry-perot, silicon photonics]
+    sector: rf_photonics
+    output_schema: verification_report.md
+  - name: mems_sensor_fusion
+    description: "Characterize inertial sensors and check estimator consistency."
+    triggers: [mems, imu, allan deviation, bias instability, nees, attitude estimation, magnetometer, dead reckoning]
+    sector: sensing_edge
+    output_schema: verification_report.md
+  - name: board_bringup
+    description: "Bring up a board in a fixed order with independent physical observation."
+    triggers: [bring-up, boundary scan, bsdl, jtag chain, logic analyzer, power sequencing, reset deassert, first article, pin mux]
+    sector: sensing_edge
+    output_schema: verification_report.md
+  - name: quantum_hardware
+    description: "Characterize quantum devices and verify gate-error claims."
+    triggers: [qubit, transmon, gate set tomography, randomized benchmarking, coherence time, readout fidelity, energy participation ratio, dilution refrigerator]
+    sector: quantum
+    output_schema: verification_report.md

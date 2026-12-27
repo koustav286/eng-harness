@@ -117,23 +117,32 @@ Codex and Claude Code examples and a benchmark for tool-output savings.
 
 ## EECS workflows
 
-| Workflow | Skill |
+36 workflows across ten practice sectors. `eng-harness list --sector <id>` shows one sector.
+
+| Sector | Workflows |
 |---|---|
-| SPICE and power electronics simulation | `circuit_simulation` |
-| Power flow, renewable generation, and storage models | `power_systems` |
-| RTL lint, simulation, and formal checks | `rtl_verification` |
-| FPGA and ASIC synthesis, layout, and timing | `digital_implementation` |
-| PCB layout, signal integrity, and EMC review | `pcb_review` |
-| RF measurements, DSP, and offline SDR analysis | `signal_analysis` |
-| System identification and controller simulation | `control_modeling` |
-| Firmware, hardware-in-the-loop, and bench test planning | `embedded_validation` |
-| Ideal and noisy quantum circuit simulation | `quantum_simulation` |
-| MCP tool boundaries, lifecycle hooks, and audit evidence | `mcp_workflow_review` |
-| Derivation checks, reproducing algorithms, and experiment design | `derivation_check`, `paper_to_code`, `experiment_design` |
+| `power_energy` | `circuit_simulation` `power_systems` `power_magnetics` `grid_protection` `battery_management` `power_integrity` |
+| `silicon_process` | `pcb_review` `pcb_fabrication` `device_pdk` `thermal_reliability` `emi_compliance` |
+| `digital_silicon` | `rtl_verification` `digital_implementation` `hls_accelerators` `architecture_performance` `design_for_test` `register_map` `eda_interop` |
+| `safety_security` | `functional_safety` `side_channel_analysis` `fault_injection` |
+| `rf_photonics` | `signal_analysis` `rf_antenna` `serial_links` `comms_dsp` `photonics` |
+| `sensing_edge` | `embedded_validation` `mems_sensor_fusion` `board_bringup` |
+| `control_robotics` | `control_modeling` |
+| `quantum` | `quantum_simulation` `quantum_hardware` |
+| `agent_tooling` | `mcp_workflow_review` |
+| `methods` | `derivation_check` `paper_to_code` `experiment_design` |
+
+Every workflow answers the same four questions: what to record, what to do, which independent
+oracle proves the result without trusting the tool, and what evidence to retain. The oracle is the
+point. An antenna pattern must satisfy energy conservation, a PDN must be measured with a VNA at
+the load site, a fault-injection campaign needs a zero-energy control arm, and a register map must
+be decoded by a third parser. A tool's own report is a claim, not evidence.
 
 ```bash
+eng-harness list --sector digital_silicon          # what this sector covers
 eng-harness run --dry-run "Design MCP tool hooks for an ngspice netlist"
 eng-harness run --domain eecs --skill rtl_verification --context fifo_spec.md "Plan checks for this FIFO"
+eng-harness run --domain eecs --skill side_channel_analysis "Review this TVLA result"
 ```
 
 These skills compile into model instructions and evidence templates. The separate execution plane
@@ -201,9 +210,13 @@ System-prompt tokens over the 22 queries in `benchmarks/queries.yaml`, counted w
 
 | System prompt | Mean tokens | Routed saves |
 |---|---|---|
-| All domains loaded | 5206 | 89% |
-| Whole matching domain(s) | 1789 | 67% |
-| **Routed** | **597** (535-836) | |
+| All domains loaded | 9131 | 93% |
+| Whole matching domain(s) | 4108 | 85% |
+| **Routed** | **606** (550-836) | |
+
+The library grew from 22 to 36 EECS workflows without growing the routed prompt: it moved from 597
+to 606 tokens while the everything-loaded baseline went from 5206 to 9131. Only the selected
+workflow is paid for, which is why breadth here is cheap and a wide prompt is not.
 
 Reproduce with `python scripts/benchmark.py`. What these numbers do and do not show:
 
