@@ -229,12 +229,13 @@ Reproduce with `python scripts/benchmark.py`. What these numbers do and do not s
 
 ## Sector workflow benchmark
 
-`scripts/bench_sectors.py` measures the 75 labelled cases in `benchmarks/sectors.yaml` per sector.
-Offline is free: routed tokens and prompt-assembly time. `--live` adds real latency, throughput and
-cost, with the disk cache off so nothing is a cache hit.
+`scripts/bench_sectors.py` measures the labelled cases in `benchmarks/sectors.yaml` per
+`domain/sector`. Offline is free: routed tokens and prompt-assembly time. `--live` adds real
+latency, throughput and cost, with the disk cache off so nothing is a cache hit.
 
 ```bash
 python scripts/bench_sectors.py                              # free: context cost per sector
+python scripts/bench_sectors.py --domain eecs                 # one domain pack
 python scripts/bench_sectors.py --price-in 3 --price-out 15  # price the corpus, spend nothing
 python scripts/bench_sectors.py --live --max-usd 2           # spend, with a guard
 ```

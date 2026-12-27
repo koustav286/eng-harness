@@ -32,25 +32,28 @@ from eng_harness.errors import ConfigError
 CORPUS = REPO / "benchmarks/sectors.yaml"
 
 
-def sample(sector: str, skill: str, tokens: int, micros: float) -> CompileSample:
-    return CompileSample(Case(sector, "prompt", (skill,)), tokens, micros)
+def sample(
+    sector: str, skill: str, tokens: int, micros: float, domain: str = "eecs"
+) -> CompileSample:
+    return CompileSample(Case(domain, sector, "prompt", (skill,)), tokens, micros)
 
 
 def test_load_cases_reads_the_shipped_corpus() -> None:
     cases = load_cases(CORPUS)
     assert cases
-    assert all(c.prompt and c.skills for c in cases)
-    assert len({c.sector for c in cases}) >= 10
+    assert all(c.domain and c.prompt and c.skills for c in cases)
+    assert len({c.area for c in cases}) >= 10
 
 
 @pytest.mark.parametrize(
     "body",
     [
+        "version: 1\ncases: [{domain: d, sector: a, prompt: p, skills: [s]}]\n",
+        "version: 2\ncases: []\n",
         "version: 2\ncases: [{sector: a, prompt: p, skills: [s]}]\n",
-        "version: 1\ncases: []\n",
-        "version: 1\ncases: [{sector: a, prompt: p}]\n",
-        "version: 1\ncases: [{sector: a, prompt: p, skills: []}]\n",
-        "cases: [{sector: a, prompt: p, skills: [s]}]\n",
+        "version: 2\ncases: [{domain: d, sector: a, prompt: p}]\n",
+        "version: 2\ncases: [{domain: d, sector: a, prompt: p, skills: []}]\n",
+        "cases: [{domain: d, sector: a, prompt: p, skills: [s]}]\n",
         "not-a-mapping\n",
     ],
 )
@@ -162,7 +165,7 @@ def test_compile_rows_groups_by_sector_and_workflow() -> None:
     assert by_workflow["circuit_simulation"].cases == 2
     assert by_workflow["circuit_simulation"].tokens_min == 100
     assert by_workflow["circuit_simulation"].compile_us_p50 == pytest.approx(20.0)
-    assert [s.sector for s in sectors] == ["power_energy", "quantum"]
+    assert [s.area for s in sectors] == ["eecs/power_energy", "eecs/quantum"]
 
 
 def test_compile_rows_copes_with_nothing() -> None:
@@ -184,35 +187,52 @@ def test_project_cost_is_unknown_without_a_price() -> None:
 
 def test_live_row_throughput() -> None:
     row = LiveRow(
-        "a", "s1", "p", seconds=2.0, usage=Usage(10, 400, 0), cost_usd=0.5, finish_reason="stop"
+        "d",
+        "a",
+        "s1",
+        "p",
+        seconds=2.0,
+        usage=Usage(10, 400, 0),
+        cost_usd=0.5,
+        finish_reason="stop",
     )
     assert row.tokens_per_second == pytest.approx(200.0)
 
 
 def test_live_row_throughput_survives_a_zero_clock() -> None:
-    row = LiveRow("a", "s1", "p", 0.0, Usage(10, 400, 0), 0.5, "stop")
+    row = LiveRow("d", "a", "s1", "p", 0.0, Usage(10, 400, 0), 0.5, "stop")
     assert row.tokens_per_second == 0.0
 
 
 def test_live_summary_cost_is_unknown_when_any_row_is_unpriced() -> None:
     summary = LiveSummary(model="m")
-    summary.rows.append(LiveRow("a", "s1", "p", 1.0, Usage(1, 1, 0), 0.25, "stop"))
+    summary.rows.append(LiveRow("d", "a", "s1", "p", 1.0, Usage(1, 1, 0), 0.25, "stop"))
     assert summary.cost() == pytest.approx(0.25)
-    summary.rows.append(LiveRow("a", "s2", "p", 1.0, Usage(1, 1, 0), None, "stop"))
+    summary.rows.append(LiveRow("d", "a", "s2", "p", 1.0, Usage(1, 1, 0), None, "stop"))
     assert summary.priced is False
     assert summary.cost() is None
 
 
-def test_live_summary_groups_by_sector() -> None:
+def test_live_summary_groups_by_area() -> None:
     summary = LiveSummary(model="m")
     summary.rows += [
-        LiveRow("a", "s1", "p", 1.0, Usage(1, 10, 0), 0.1, "stop"),
-        LiveRow("a", "s2", "p", 3.0, Usage(1, 10, 0), 0.1, "stop"),
-        LiveRow("b", "s3", "p", 2.0, Usage(1, 10, 0), 0.1, "stop"),
+        LiveRow("x", "a", "s1", "p", 1.0, Usage(1, 10, 0), 0.1, "stop"),
+        LiveRow("x", "a", "s2", "p", 3.0, Usage(1, 10, 0), 0.1, "stop"),
+        LiveRow("x", "b", "s3", "p", 2.0, Usage(1, 10, 0), 0.1, "stop"),
     ]
-    grouped = summary.by_sector()
-    assert set(grouped) == {"a", "b"}
-    assert [r.seconds for r in grouped["a"]] == [1.0, 3.0]
+    grouped = summary.by_area()
+    assert set(grouped) == {"x/a", "x/b"}
+    assert [r.seconds for r in grouped["x/a"]] == [1.0, 3.0]
+
+
+def test_live_summary_separates_same_sector_id_in_two_domains() -> None:
+    """``methods`` means something different in each domain, so it must not merge."""
+    summary = LiveSummary(model="m")
+    summary.rows += [
+        LiveRow("eecs", "methods", "s1", "p", 1.0, Usage(1, 10, 0), 0.1, "stop"),
+        LiveRow("che", "methods", "s2", "p", 2.0, Usage(1, 10, 0), 0.1, "stop"),
+    ]
+    assert set(summary.by_area()) == {"eecs/methods", "che/methods"}
 
 
 def test_render_compile_emits_one_row_per_sector_and_workflow() -> None:
@@ -222,19 +242,20 @@ def test_render_compile_emits_one_row_per_sector_and_workflow() -> None:
     ]
     sectors, workflows = compile_rows(samples)
     text = render_compile(sectors, workflows)
-    assert "| Sector | Workflows | Cases | Mean tokens |" in text
-    assert "`power_energy`" in text
+    assert "| Domain/sector | Workflows | Cases | Mean tokens |" in text
+    assert "`eecs/power_energy`" in text
+    assert "`eecs/quantum`" in text
     assert "`quantum_hardware`" in text
-    assert text.count("\n| `power_energy` |") == 2  # once per table
+    assert text.count("\n| `eecs/power_energy` |") == 2  # once per table
 
 
 def test_render_live_reports_cost_only_when_priced() -> None:
     priced = LiveSummary(model="m")
-    priced.rows.append(LiveRow("a", "s1", "p", 2.0, Usage(100, 50, 0), 0.01, "stop"))
+    priced.rows.append(LiveRow("d", "a", "s1", "p", 2.0, Usage(100, 50, 0), 0.01, "stop"))
     assert "| Cost |" in render_live(priced)
 
     unpriced = LiveSummary(model="m", errors=["a/s1: boom"])
-    unpriced.rows.append(LiveRow("a", "s1", "p", 2.0, Usage(100, 50, 0), None, "stop"))
+    unpriced.rows.append(LiveRow("d", "a", "s1", "p", 2.0, Usage(100, 50, 0), None, "stop"))
     text = render_live(unpriced)
     assert "| Cost |" not in text
     assert "no price is published" in text

@@ -42,7 +42,14 @@ REPO = Path(__file__).resolve().parents[1]
 def _parse(argv: list[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--sector", action="append", default=[], metavar="ID", help="Only measure this sector."
+        "--domain", action="append", default=[], metavar="ID", help="Only measure this domain."
+    )
+    parser.add_argument(
+        "--sector",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="Only measure this sector. Prefix with the domain when the id is ambiguous.",
     )
     parser.add_argument(
         "--limit", type=int, default=0, metavar="N", help="Stop after N cases, in corpus order."
@@ -147,15 +154,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         for case, got in routed_wrong:
             print(
-                f"  {case.sector}: expected {list(case.skills)}, got {got}\n    {case.prompt}",
+                f"  {case.area}: expected {list(case.skills)}, got {got}\n    {case.prompt}",
                 file=sys.stderr,
             )
         return 1
 
     sectors, workflows = compile_rows(samples)
     exact = "exact" if engine.counter.exact else "ESTIMATED"
+    domains = len({c.domain for c in cases})
     print("# Sector workflow benchmark\n")
-    print(f"{len(cases)} cases over {len(sectors)} sectors, tokenizer {exact}.\n")
+    print(
+        f"{len(cases)} cases over {len(sectors)} sectors in {domains} domain(s), "
+        f"tokenizer {exact}.\n"
+    )
     print(render_compile(sectors, workflows))
 
     price = _price_table(args).get(model)
@@ -249,7 +260,7 @@ def _verify_routing(engine: Engine, cases: tuple[Case, ...]) -> None:
         )
         for case, got in wrong:
             print(
-                f"  {case.sector}: expected {list(case.skills)}, got {got}\n    {case.prompt}",
+                f"  {case.area}: expected {list(case.skills)}, got {got}\n    {case.prompt}",
                 file=sys.stderr,
             )
         raise SystemExit(1)
@@ -282,12 +293,13 @@ def _run_live(
             try:
                 result = engine.run(case.prompt)
             except HarnessError as exc:
-                summary.errors.append(f"{case.sector}/{case.skills[0]}: {exc}")
+                summary.errors.append(f"{case.area}/{case.skills[0]}: {exc}")
                 continue
             seconds = time.perf_counter() - started
             usage = result.response.usage
             summary.rows.append(
                 LiveRow(
+                    domain=case.domain,
                     sector=case.sector,
                     skill=case.skills[0],
                     prompt=case.prompt,
@@ -308,6 +320,7 @@ def _as_json(samples: list[CompileSample], summary: LiveSummary) -> dict[str, ob
     return {
         "cases": [
             {
+                "domain": s.case.domain,
                 "sector": s.case.sector,
                 "skills": list(s.case.skills),
                 "prompt": s.case.prompt,
@@ -318,6 +331,7 @@ def _as_json(samples: list[CompileSample], summary: LiveSummary) -> dict[str, ob
         ],
         "live": [
             {
+                "domain": row.domain,
                 "sector": row.sector,
                 "skill": row.skill,
                 "prompt": row.prompt,
